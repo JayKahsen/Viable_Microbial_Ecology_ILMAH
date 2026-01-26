@@ -504,8 +504,8 @@ combined_plot <- (p1 / p2 / p3 / p4) +
     plot.caption = element_blank()
   )
 
-ggsave(paste0(output_plot,'Figure_',figure_number,p_title,'_',current_date,'.png'),combined_plot,width=20,height=10,dpi=dpi)
-ggsave(paste0(output_plot,'Figure_',figure_number,p_title,'_',current_date,'.pdf'),combined_plot,width=20,height=10,dpi=dpi)
+ggsave(paste0(output_plot,'Figure_',figure_number,'_',p_title,'_',current_date,'.png'),combined_plot,width=20,height=10,dpi=dpi)
+ggsave(paste0(output_plot,'Figure_',figure_number,'_',p_title,'_',current_date,'.pdf'),combined_plot,width=20,height=10,dpi=dpi)
 
 
 #################################### END #####################################
