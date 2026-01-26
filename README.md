@@ -15,6 +15,16 @@ It includes only the code and input tables required to run the figure-generation
 - Only data files explicitly read by the scripts are included
 - Raw sequencing files (FASTQs) are **not** included here
 
+## Data
+
+This repository includes analysis-level data tables required to reproduce the figures
+(e.g., feature/BIOM-style sample × taxa count tables, isolate summary table, and
+associated metadata).
+
+Files in `data_tables/original/` represent as-received feature or summary tables and are
+not raw sequencing data. Raw sequencing files (FASTQs) are not included in this repository
+and are available via public repositories as described in the manuscript.
+
 ---
 
 ## Repository structure
