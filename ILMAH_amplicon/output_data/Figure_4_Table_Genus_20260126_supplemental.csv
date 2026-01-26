@@ -1,0 +1,47 @@
+"","experiment","test","method","formula","Term","Df","R2","F_value","p_value","SumOfSqs","Mean Sq","N.Perm","average_dist_median","Df_residual","Variable","strata_var","Df_total"
+"1","ILMAH","permDISP",NA,"sample_time","sample_time",4,NA,1.2008171757558,0.309,0.41695653908097,0.104239134770242,999,"Day 20=0.53___Day 15=0.41___Day 10=0.38___Day 5=0.31___Day 0=0.5",64,"Groups",NA,NA
+"2","ILMAH","permDISP",NA,"sample_time","Residuals",64,NA,NA,NA,5.5556372443595,0.0868068319431172,NA,"Day 20=0.53___Day 15=0.41___Day 10=0.38___Day 5=0.31___Day 0=0.5",64,"Residuals",NA,NA
+"3","ILMAH","permDISP",NA,"location","location",7,NA,6.56829284710127,0.001,1.75646435160823,0.250923478801176,999,"Entrance=0.21___Kitchen=0.2___Bathroom=0.37___Crew Quarters=0.21___Exercise Module=0.58___Medical Bay=0.55___Plant Production Module=0.51___EVA Module=0.58",61,"Groups",NA,NA
+"4","ILMAH","permDISP",NA,"location","Residuals",61,NA,NA,NA,2.33033644558445,0.0382022368128598,NA,"Entrance=0.21___Kitchen=0.2___Bathroom=0.37___Crew Quarters=0.21___Exercise Module=0.58___Medical Bay=0.55___Plant Production Module=0.51___EVA Module=0.58",61,"Residuals",NA,NA
+"5","ILMAH","permDISP",NA,"treatment","treatment",1,NA,0.0759402104964986,0.778,0.00658894043691975,0.00658894043691975,999,"No PMA=0.48___PMA=0.46",67,"Groups",NA,NA
+"6","ILMAH","permDISP",NA,"treatment","Residuals",67,NA,NA,NA,5.81324447729807,0.0867648429447473,NA,"No PMA=0.48___PMA=0.46",67,"Residuals",NA,NA
+"7","ILMAH","permANOVA","margin","sample_time + location","sample_time",4,0.102420678192123,2.51417690926549,0.001998001998002,1.98276901370235,NA,NA,NA,57,"sample_time",NA,68
+"8","ILMAH","permANOVA","margin","sample_time + location","location",7,0.308732746025729,4.33064748192455,0.000999000999000999,5.97677864607356,NA,NA,NA,57,"location",NA,68
+"9","ILMAH","permANOVA","margin","sample_time + location","Residual",57,0.580505953602183,NA,NA,11.2380550235476,NA,NA,NA,57,"Residual",NA,68
+"10","ILMAH","permANOVA","margin","sample_time + location","Total",68,1,NA,NA,19.3590693666667,NA,NA,NA,57,"Total",NA,68
+"11","ILMAH","permANOVA","margin","sample_time + location","sample_time",4,0.102420678192123,2.51417690926549,0.000999000999000999,1.98276901370235,NA,NA,NA,57,"sample_time","location",68
+"12","ILMAH","permANOVA","margin","sample_time + location","location",7,0.308732746025729,4.33064748192455,0.00699300699300699,5.97677864607356,NA,NA,NA,57,"location","location",68
+"13","ILMAH","permANOVA","margin","sample_time + location","Residual",57,0.580505953602183,NA,NA,11.2380550235476,NA,NA,NA,57,"Residual","location",68
+"14","ILMAH","permANOVA","margin","sample_time + location","Total",68,1,NA,NA,19.3590693666667,NA,NA,NA,57,"Total","location",68
+"15","ILMAH","permANOVA","margin","sample_time + location","sample_time",4,0.102420678192123,2.51417690926549,0.000999000999000999,1.98276901370235,NA,NA,NA,57,"sample_time","sample_time",68
+"16","ILMAH","permANOVA","margin","sample_time + location","location",7,0.308732746025729,4.33064748192455,0.000999000999000999,5.97677864607356,NA,NA,NA,57,"location","sample_time",68
+"17","ILMAH","permANOVA","margin","sample_time + location","Residual",57,0.580505953602183,NA,NA,11.2380550235476,NA,NA,NA,57,"Residual","sample_time",68
+"18","ILMAH","permANOVA","margin","sample_time + location","Total",68,1,NA,NA,19.3590693666667,NA,NA,NA,57,"Total","sample_time",68
+"19","ILMAH","permANOVA","terms","sample_time * location","sample_time",4,0.110761300372088,7.91603874793238,0.000999000999000999,2.14423569704546,NA,NA,NA,34,"sample_time",NA,68
+"20","ILMAH","permANOVA","terms","sample_time * location","location",7,0.308732746025729,12.6085316394555,0.000999000999000999,5.97677864607357,NA,NA,NA,34,"location",NA,68
+"21","ILMAH","permANOVA","terms","sample_time * location","sample_time:location",23,0.461573861031431,5.73711066902308,0.000999000999000999,8.93564039354764,NA,NA,NA,34,"sample_time:location",NA,68
+"22","ILMAH","permANOVA","terms","sample_time * location","Residual",34,0.118932092570751,NA,NA,2.30241463,NA,NA,NA,34,"Residual",NA,68
+"23","ILMAH","permANOVA","terms","sample_time * location","Total",68,1,NA,NA,19.3590693666667,NA,NA,NA,34,"Total",NA,68
+"24","ILMAH","permANOVA","terms","sample_time * treatment","sample_time",4,0.110761300372088,1.94070347605001,0.00599400599400599,2.14423569704546,NA,NA,NA,59,"sample_time",NA,68
+"25","ILMAH","permANOVA","terms","sample_time * treatment","treatment",1,0.0142700296949511,1.00012896704154,0.438561438561439,0.276254494728951,NA,NA,NA,59,"treatment",NA,68
+"26","ILMAH","permANOVA","terms","sample_time * treatment","sample_time:treatment",4,0.0331454853764557,0.58075842798305,0.976023976023976,0.641665750594641,NA,NA,NA,59,"sample_time:treatment",NA,68
+"27","ILMAH","permANOVA","terms","sample_time * treatment","Residual",59,0.841823184556505,NA,NA,16.2969134242976,NA,NA,NA,59,"Residual",NA,68
+"28","ILMAH","permANOVA","terms","sample_time * treatment","Total",68,1,NA,NA,19.3590693666667,NA,NA,NA,59,"Total",NA,68
+"29","ILMAH","permANOVA","terms","location * treatment","location",7,0.317073368205694,3.81625800200496,0.000999000999000999,6.13824532941667,NA,NA,NA,53,"location",NA,68
+"30","ILMAH","permANOVA","terms","location * treatment","treatment",1,0.0133304957284956,1.12311002017342,0.35964035964036,0.2580659915,NA,NA,NA,53,"treatment",NA,68
+"31","ILMAH","permANOVA","terms","location * treatment","location:treatment",7,0.040524842141129,0.487752263699245,1,0.784523230083333,NA,NA,NA,53,"location:treatment",NA,68
+"32","ILMAH","permANOVA","terms","location * treatment","Residual",53,0.629071293924682,NA,NA,12.1782348156667,NA,NA,NA,53,"Residual",NA,68
+"33","ILMAH","permANOVA","terms","location * treatment","Total",68,1,NA,NA,19.3590693666667,NA,NA,NA,53,"Total",NA,68
+"34","ILMAH","permANOVA","onedf","sample_time + location","sample_timeDay 15",1,0.0220641780315006,2.16648621774067,0.050949050949051,0.427141953030303,NA,NA,NA,57,"sample_timeDay 15",NA,68
+"35","ILMAH","permANOVA","onedf","sample_time + location","sample_timeDay 10",1,0.0150226393278458,1.47507607178483,0.170829170829171,0.290824316818182,NA,NA,NA,57,"sample_timeDay 10",NA,68
+"36","ILMAH","permANOVA","onedf","sample_time + location","sample_timeDay 5",1,0.0285296199638324,2.80132930221912,0.013986013986014,0.55230689188447,NA,NA,NA,57,"sample_timeDay 5",NA,68
+"37","ILMAH","permANOVA","onedf","sample_time + location","sample_timeDay 0",1,0.0451448630489092,4.43278346728424,0.000999000999000999,0.873962535312501,NA,NA,NA,57,"sample_timeDay 0",NA,68
+"38","ILMAH","permANOVA","onedf","sample_time + location","locationKitchen",1,0.0390760068445438,3.83688121769957,0.00699300699300699,0.756475127075865,NA,NA,NA,57,"locationKitchen",NA,68
+"39","ILMAH","permANOVA","onedf","sample_time + location","locationBathroom",1,0.0278550734613011,2.7350954412127,0.033966033966034,0.539248299350924,NA,NA,NA,57,"locationBathroom",NA,68
+"40","ILMAH","permANOVA","onedf","sample_time + location","locationCrew Quarters",1,0.0527137343194581,5.17597250736932,0.000999000999000999,1.02048883926643,NA,NA,NA,57,"locationCrew Quarters",NA,68
+"41","ILMAH","permANOVA","onedf","sample_time + location","locationExercise Module",1,0.0346649698598505,3.40376058118011,0.010989010989011,0.671081556110256,NA,NA,NA,57,"locationExercise Module",NA,68
+"42","ILMAH","permANOVA","onedf","sample_time + location","locationMedical Bay",1,0.0167000959845391,1.63978588886457,0.0959040959040959,0.323298316594684,NA,NA,NA,57,"locationMedical Bay",NA,68
+"43","ILMAH","permANOVA","onedf","sample_time + location","locationPlant Production Module",1,0.0198459690263416,1.94867981539547,0.0729270729270729,0.384199491029666,NA,NA,NA,57,"locationPlant Production Module",NA,68
+"44","ILMAH","permANOVA","onedf","sample_time + location","locationEVA Module",1,0.117876896529695,11.5743569217501,0.000999000999000999,2.28198701664575,NA,NA,NA,57,"locationEVA Module",NA,68
+"45","ILMAH","permANOVA","onedf","sample_time + location","Residual",57,0.580505953602183,NA,NA,11.2380550235476,NA,NA,NA,57,"Residual",NA,68
+"46","ILMAH","permANOVA","onedf","sample_time + location","Total",68,1,NA,NA,19.3590693666667,NA,NA,NA,57,"Total",NA,68
