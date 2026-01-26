@@ -991,7 +991,7 @@ for (r in starting_r:ending_r) {
   top_row <- top_row1
   
   final_plot <- free(bottom_row) / top_row / middle_row +
-    plot_layout(heights = c(1.5, 3, 3)) +
+    plot_layout(heights = c(4.5, 6, 8)) +
     plot_annotation(
       #tag_levels = "A") 
       tag_levels = list(c('A', 'B', 'C','','','D','E','F'))
@@ -1018,7 +1018,7 @@ for (r in starting_r:ending_r) {
   top_row <- top_row1
   
   final_plot <- free(bottom_row) / top_row / middle_row +
-    plot_layout(heights = c(1.5, 3, 3)) +
+    plot_layout(heights = c(4.5, 6, 8)) +
     plot_annotation(
       #tag_levels = "A") 
       tag_levels = list(c('A', 'B', 'C','','','D','E','F'))
