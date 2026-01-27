@@ -99,5 +99,7 @@ Viable_Microbial_Ecology_ILMAH/
 │       ├── meta.csv
 │       └── original/
 │           └── AnnotationTable_CleanOrganisms_V2_19AUG25.xlsx
+|           └── AnnotationTable_Clean_Organisms_16S.xlsx
+|           └── AnnotationTable_Clean_Organisms_ITS.xlsx
 │
 └── LICENSE
