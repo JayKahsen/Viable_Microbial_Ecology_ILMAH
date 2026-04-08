@@ -52,6 +52,32 @@ imPlode_sample_name <- function(df) {
 }
 
 ################################################################################
+set_output <- function(subfolder = NULL) {
+  # Example: set_output(script_title)
+
+  base_data <- "output_data"
+  base_plot <- "output_plot"
+
+  output_data <- if (is.null(subfolder)) {
+    paste0(base_data, "/")
+  } else {
+    paste0(file.path(base_data, subfolder), "/")
+  }
+
+  output_plot <- if (is.null(subfolder)) {
+    paste0(base_plot, "/")
+  } else {
+    paste0(file.path(base_plot, subfolder), "/")
+  }
+
+  dir.create(output_data, recursive = TRUE, showWarnings = FALSE)
+  dir.create(output_plot, recursive = TRUE, showWarnings = FALSE)
+
+  assign("output_data", output_data, envir = parent.frame())
+  assign("output_plot", output_plot, envir = parent.frame())
+}
+
+################################################################################
 ################################################################################
 ################################################################################
 cite_R <- function(libs = NULL, file_name = "R_package_citations.txt") {
@@ -2551,3 +2577,31 @@ palette_helper_label=c(
 qPrint('# variables')
 ################################################################################
 current_date <- format(Sys.Date(), "%Y%m%d")
+
+################################################################################
+set_output <- function(subfolder = NULL) {
+  # Example: set_output(script_title)
+  
+  base_data <- "output_data"
+  base_plot <- "output_plot"
+  
+  output_data <- if (is.null(subfolder)) {
+    paste0(base_data, "/")
+  } else {
+    paste0(file.path(base_data, subfolder), "/")
+  }
+  
+  output_plot <- if (is.null(subfolder)) {
+    paste0(base_plot, "/")
+  } else {
+    paste0(file.path(base_plot, subfolder), "/")
+  }
+  
+  dir.create(output_data, recursive = TRUE, showWarnings = FALSE)
+  dir.create(output_plot, recursive = TRUE, showWarnings = FALSE)
+  
+  assign("output_data", output_data, envir = parent.frame())
+  assign("output_plot", output_plot, envir = parent.frame())
+}
+
+################################################################################

@@ -844,18 +844,18 @@ for (r in starting_r:ending_r) {
   top_row <- top_row1
   
   final_plot <- free(bottom_row) / top_row / middle_row +
-    plot_layout(heights = c(5, 6, 5)) +
+    plot_layout(heights = c(1.5, 3, 2)) +
     plot_annotation(
       tag_levels = list(c("A", "B", "C", "", "", "D", "E", "F"))
     )
   
   plot_width <- 18
-  plot_height <- 30
+  plot_height <- 26
   
-  ggsave(paste0(output_plot, "Figure_", figure_number, "_", taxa_levs, "_", current_date,custom_name, ".png"),
+  ggsave(paste0(output_plot, "Figure_", figure_number, "_", taxa_levs, "_", current_date, ".png"),
          final_plot, width = plot_width, height = plot_height, dpi = dpi)
   
-  ggsave(paste0(output_plot, "Figure_", figure_number, "_", taxa_levs, "_", current_date,custom_name, ".pdf"),
+  ggsave(paste0(output_plot, "Figure_", figure_number, "_", taxa_levs, "_", current_date, ".pdf"),
          final_plot, width = plot_width, height = plot_height, dpi = dpi)
   
   #==================== Additional Plot for PERMANOVA strata ====================# 
@@ -871,13 +871,13 @@ for (r in starting_r:ending_r) {
   top_row <- top_row1
   
   final_plot <- free(bottom_row) / top_row / middle_row +
-    plot_layout(heights = c(5, 6, 5)) +
+    plot_layout(heights = c(1.5, 3, 2)) +
     plot_annotation(
       tag_levels = list(c("A", "B", "C", "", "", "D", "E", "F"))
     )
   
   plot_width <- 18
-  plot_height <- 30
+  plot_height <- 26
   
   ggsave(paste0(output_plot, "Figure_", figure_number, "_", taxa_levs, "_strata_", current_date,custom_name, ".png"),
          final_plot, width = plot_width, height = plot_height, dpi = dpi)

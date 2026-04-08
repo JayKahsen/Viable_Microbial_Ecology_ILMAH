@@ -63,8 +63,7 @@ if (exists("matrix_names")) {
 
 #================================ Output Folders + DPI =====================================#
 
-output_data <- "output_data/"
-output_plot <- "output_plot/"
+set_output()
 dpi <- 300
 
 #================================== Meta Factor Orders =====================================#

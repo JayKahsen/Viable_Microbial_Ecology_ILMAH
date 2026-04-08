@@ -50,8 +50,7 @@ if (exists("matrix_names")) {
   data_sets <- data_set_order
 }
 
-output_data <- "output_data/"
-output_plot <- "output_plot/"
+set_output()
 dpi <- 300
 
 traffic_order=c('high','low')

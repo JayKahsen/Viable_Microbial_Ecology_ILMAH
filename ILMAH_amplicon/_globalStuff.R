@@ -50,8 +50,7 @@ if (exists("matrix_names")) {
   data_sets <- data_set_order
 }
 
-output_data <- "output_data/"
-output_plot <- "output_plot/"
+set_output()
 dpi <- 300
 
 sampling_device_order <- c("SALSA", "Polyester Wipe", "cotton", "macrofoam", "Positive Control")
