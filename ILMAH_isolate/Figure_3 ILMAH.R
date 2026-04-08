@@ -1,12 +1,29 @@
 #################################### SETUP #####################################
 
-source(paste0(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)),'/_globalStuff.R'))
+get_script_dir <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd_args, value = TRUE)
+  if (length(file_arg) > 0) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg[1]))))
+  }
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    return(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)))
+  }
+  getwd()
+}
 
-script_title='phylo_tree'
-figure_number=3
+source(file.path(get_script_dir(), "_globalStuff.R"))
 
-percent_similar_threshold=98.6
-similarity_note=paste('* denotes <',percent_similar_threshold,'similarity with reference')
+script_title <- "Figure 3"
+script_description <- "
+Creates the ILMAH isolate phylogenetic tree with metadata overlays and
+bootstrap-colored branches for the consolidated Figure 3 output.
+"
+
+figure_number <- 3
+
+percent_similar_threshold <- 98.6
+similarity_note <- paste("* denotes <", percent_similar_threshold, "similarity with reference")
 
 
 #=================================== Inputs ===================================#
@@ -29,7 +46,7 @@ vPrint(location_order)
 
 #=============================== Plot Settings ================================#
 
-theme_common<-theme_global(base_size = 11)+
+theme_common <- theme_global(base_size = 11) +
   theme(      
     axis.title.x = element_markdown(size = rel(1.5),margin = margin(t = 10)),
     axis.title.y = element_markdown(size = rel(1.5),margin = margin(r = 10)),
@@ -54,8 +71,6 @@ p_data$data$boot_num <- unname(boot_map[as.character(p_data$data$node)])
 df_boot_node <- tibble::as_tibble(p_data$data) %>%
   dplyr::select(node, boot_num) %>%
   dplyr::distinct(node, .keep_all = TRUE)
-
-print(sum(!is.na(df_boot_node$boot_num)))
 
 #======================= Tip Metadata + Derived Columns =======================#
 
@@ -89,8 +104,6 @@ tree_data1 <- p_data$data %>%
   mutate(Phylum = str_extract(`Dominant Genus`, "p__[^;]+") %>% 
            str_remove("^p__")) %>% 
   ungroup()
-
-vPrint(unique(tree_data1$location))
 
 #==================== Reference Parsing + Phylum Ordering =====================#
 df_reference <- tree_data1 %>%
@@ -138,7 +151,6 @@ tree_data=tree_data1 %>%
   ungroup()
 
 location_order <- location_order[location_order %in% tree_data$location]
-location_order
 
 label_order=c(phylum_order,unique(c(sample_time_order,location_order)))
 
@@ -362,14 +374,6 @@ boot_min <- 0.70
 df_boot_check <- p_tmp$data
 df_int <- df_boot_check %>% dplyr::filter(!isTip, !is.na(boot_num))
 
-print(range(df_int$boot_num, na.rm = TRUE))
-print(summary(df_int$boot_num))
-print(quantile(df_int$boot_num, probs = c(0, .05, .10, .25, .50, .75, .90, .95, 1), na.rm = TRUE))
-print(table(round(df_int$boot_num, 2)))
-
-cutoffs <- c(0.50, 0.60, 0.70, 0.80, 0.90, 0.95, 0.99)
-print(sapply(cutoffs, function(x) mean(df_int$boot_num < x)))
-
 #=========================== Bootstrap Legend Plot ============================# 
 boot_legend=p_base%<+% df_boot_node
 
@@ -458,22 +462,24 @@ p_final
 ################################# END PLOTTING #################################
 
 ################################### OUTPUTS #################################### 
-plot_height=plot_width=18
+plot_height <- 18
+plot_width <- 18
 
-plot_title='tree'
+plot_title <- "tree"
 ggsave(
-  paste0(output_plot,'Figure_',figure_number,'_',plot_title,'_ILMAH_',current_date,'.png'),
-  width=18,height=18,dpi=dpi)
+  paste0(output_plot, "Figure_", figure_number, "_", plot_title, "_ILMAH_", current_date, ".png"),
+  width = plot_width, height = plot_height, dpi = dpi
+)
 
 ggsave(
-  paste0(output_plot,'Figure_',figure_number,'_',plot_title,'_ILMAH_',current_date,'.pdf'),
+  paste0(output_plot, "Figure_", figure_number, "_", plot_title, "_ILMAH_", current_date, ".pdf"),
   width = plot_width, height = plot_height, device = cairo_pdf
 )
 
-##################################### END ###################################### 
+################################## END OUTPUTS #################################
 
 
-
-
-
+################################################################################
+message(paste("490 # FINISHED", script_title))
+################################################################################
 

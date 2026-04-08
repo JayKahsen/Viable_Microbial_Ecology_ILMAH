@@ -4,11 +4,32 @@ rm(list = ls())
 set.seed(20240725)
 options(scipen = 999)
 
-wd <- dirname(normalizePath(rstudioapi::getSourceEditorContext()$path))
+get_script_dir <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd_args, value = TRUE)
+
+  if (length(file_arg) > 0) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg[1]))))
+  }
+
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    return(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)))
+  }
+
+  getwd()
+}
+
+wd <- get_script_dir()
 project_folder <- basename(wd)
 setwd(wd)
 
 source(file.path(dirname(wd), "helperJ.R"))
+
+script_title <- "global"
+script_description <- "
+Loads shared packages, metadata, ordering vectors, palettes, and plot helpers
+used by the ILMAH amplicon preprocessing and figure scripts.
+"
 
 qPrint(project_folder)
 
@@ -35,18 +56,20 @@ current_date <- format(Sys.Date(), "%Y%m%d")
 
 qLoad("data_tables/meta.csv")
 qLoad("data_tables/matrix_names.csv")
-qLoad("data_tables/ASV_taxa.csv")
 
 if (exists("meta")) {
   meta_names <- names(meta)
   qPrint(meta_names)
 }
 
-taxa_levels <- c("Phylum", "Order", "Class", "Family", "Genus", "Species")
-taxa_plural <- c("Phyla", "Orders", "Classes", "Families", "Genera", "Species")
+taxa_levels <- c("Phylum", "Order", "Class", "Family", "Genus", "ASV")
+taxa_plural <- c("Phyla", "Orders", "Classes", "Families", "Genera", "ASVs")
 
 if (exists("matrix_names")) {
   data_set_order <- unique(matrix_names$data_sets)
+  data_sets <- data_set_order
+} else {
+  data_set_order <- "s0"
   data_sets <- data_set_order
 }
 

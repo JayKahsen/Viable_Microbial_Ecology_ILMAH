@@ -1421,7 +1421,6 @@ for(plot_set in plot_set_order){qPrint(plot_set)
         plot_title=paste(p_title,pg,sep='_')
         plot_title
         ###############################################################################
-        library(cowplot)
         
         p=p+
           guides(
@@ -1526,8 +1525,6 @@ for(plot_set in plot_set_order){qPrint(plot_set)
       log10=wrap_plots(plot_list_log10)
       fungi=wrap_plots(plot_list_fungi)
       ################################################################################
-      library(patchwork)
-      library(ggplot2)
       
       theme_custom=theme(
         strip.text = element_text(size = rel(1.4),face='bold'),

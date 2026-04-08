@@ -1,16 +1,39 @@
 #################################### SETUP #####################################
 
-source(paste0(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)), "/_globalStuff.R"))
+get_script_dir <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd_args, value = TRUE)
+
+  if (length(file_arg) > 0) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg[1]))))
+  }
+
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    return(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)))
+  }
+
+  getwd()
+}
+
+source(file.path(get_script_dir(), "_globalStuff.R"))
 
 #=================================== Inputs ===================================#
 
-script_title <- "NMDS"
+#................................ script description ...............................#
+script_title <- "Figure 4"
+script_description <- "
+Assembles the main ILMAH amplicon NMDS Figure 4 outputs from the genus-level
+working matrix and the prepared abundance inputs.
+"
 
 matrix_names <- matrix_names %>%
   filter(taxa_levs == "Genus")
 
 figure_number <- "4"
-custom_name <- "";treatment_order <- "PMA"
+
+#................................ plot settings ...................................#
+custom_name <- ""
+treatment_order <- "PMA"
 
 number_of_permutations <- 999
 trymax_value <- 20
@@ -138,6 +161,10 @@ for (r in starting_r:ending_r) {
   testing_group <- shape_group
   
   p_title <- paste0(taxa_levs, "_", script_title, custom_name, "_", data_set)
+  abundance_stem <- paste0(
+    "Figure_", figure_number, "_", taxa_levs, "_abundance",
+    custom_name, "_", data_set
+  )
   
   qPrint(p_title)
   
@@ -766,7 +793,7 @@ for (r in starting_r:ending_r) {
   
   qPrint("# plots Assemble")
   
-  st_plot1 <- readRDS(paste0(output_plot, "Figure_", figure_number, "_", taxa_levs,"_abundance",custom_name,"_s0_st_plot.rds"))
+  st_plot1 <- readRDS(paste0(output_plot, abundance_stem, "_st_plot.rds"))
   
   
   permDispAnova1 <- pd
@@ -831,7 +858,7 @@ for (r in starting_r:ending_r) {
   
   #==================== Additional Plot for PERMANOVA strata ====================# 
   
-  right_element1 <- plot_spacer() / pa_strata / permDispAnova2 / plot_spacer() / legend_plot / plot_spacer()
+  right_element1 <- plot_spacer() / permDispAnova1 / pa_strata / plot_spacer() / legend_plot / plot_spacer()
   right_element <- right_element1 + plot_layout(heights = c(1, 2, 2, .5, 2, 1))
   
   top <- nmds_plot | right_element | plot_spacer()
@@ -882,4 +909,6 @@ print(df_pairwise_location)
 ################################## END OUTPUTS #################################
 
 
-#################################### END #######################################
+################################################################################
+message(paste("940 # FINISHED", script_title))
+################################################################################

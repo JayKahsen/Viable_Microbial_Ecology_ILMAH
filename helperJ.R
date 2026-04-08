@@ -1,25 +1,6 @@
-################################################################################
-#source(file.path(dirname(wd), "helperJ.R"))
 library(stringr)
 library(tidyverse)
 library(readxl)
-
-
-
-#cName
-#df$cName <- apply(df[,c('Exp','PCR','Enz','Temp',)], 1, paste0, collapse = ".")
-#sessionInfo()
-#qOrder(index_table,'cName')
-#mutate(FP = factor(FP, levels = FP_order))
-################################################################################
-#s=paste0("dollarDV=c('df$",paste0(cdv,collapse="','df$"),"')")
-#eval(parse(t=s))
-#s=paste0("df$cName[rowCount]=paste0(",paste0(dollarDV,collapse='[rowCount],'),"[rowCount])")
-#eval(parse(t=s))
-################################################################################
-#cdf$Temp = factor(cdf$Temp, levels = c('55C','45C')
-#<- tidyr::gather(mds_data, key = "Variable", value = "Value", -Temp, -PCR, -Exp)
-#################################################################################
 ################################################################################
 # removes row names, adds meta data, adjusts data frame
 ################################################################################
@@ -44,7 +25,7 @@ xPlode_sample_name <- function(df) {
 # adds row names,removes meta data
 ################################################################################
 imPlode_sample_name <- function(df) {
-    message('xPloding')
+  message('imPloding')
   df %>%
     as.data.frame() %>%
     column_to_rownames(var='sample_name')%>%
@@ -139,7 +120,7 @@ cite_R <- function(libs = NULL, file_name = "R_package_citations.txt") {
   }
   
   # Screen output
-  cat("\n✅ All citations saved to:", normalizePath(file_name), "\n\n")
+  cat("\nAll citations saved to:", normalizePath(file_name), "\n\n")
   cat(readLines(file_name), sep = "\n")
 }
 
@@ -559,8 +540,13 @@ Kruskal_Mann_Whitney_Test <- function(df = df_matrix, testing_group = "y_axis_gr
     category_df <- as.data.frame(category)
     category_str <- paste(category_df, collapse = "_")
     
-    category_data1 <- dfx %>%
-      filter(across(all_of(category_group), ~ . %in% category))
+    category_data1 <- dfx
+    
+    for (group_name in category_group) {
+      category_value <- category_df[[group_name]][1]
+      category_data1 <- category_data1 %>%
+        filter(.data[[group_name]] == category_value)
+    }
     
     # Prepare category columns for skipped rows
     category_columns <- as.list(category_df)
@@ -2604,4 +2590,16 @@ set_output <- function(subfolder = NULL) {
   assign("output_plot", output_plot, envir = parent.frame())
 }
 
+################################################################################
+# creates directory from filepath... checks existence first
+################################################################################
+create_directory <- function(dir_path) {
+  # Check if the directory exists
+  if (!dir.exists(dir_path)) {
+    dir.create(dir_path, recursive = TRUE)
+    message("Directory created: ", dir_path)
+  } else {
+    message("Directory already exists: ", dir_path)
+  }
+}
 ################################################################################

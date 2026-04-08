@@ -1,10 +1,26 @@
 #################################### SETUP #####################################
 
-source(paste0(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)), "/_globalStuff.R"))
+get_script_dir <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd_args, value = TRUE)
+  if (length(file_arg) > 0) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg[1]))))
+  }
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    return(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)))
+  }
+  getwd()
+}
+
+source(file.path(get_script_dir(), "_globalStuff.R"))
 
 #=================================== Inputs ===================================#
 
-script_title <- "NMDS"
+script_title <- "Figure 5"
+script_description <- "
+Creates the consolidated Figure 5 shotgun NMDS output by combining the saved
+abundance panel with the ordination and statistical summary panels.
+"
 
 matrix_names <- matrix_names %>%
   filter(taxa_levs == "Species")
@@ -142,6 +158,10 @@ for (r in starting_r:ending_r) {
   testing_group <- shape_group
   
   p_title <- paste0(taxa_levs, "_", script_title, custom_name, "_", data_set)
+  abundance_stem <- paste0(
+    "Figure_", figure_number, "_", taxa_levs, "_abundance",
+    custom_name, "_", data_set
+  )
   
   qPrint(p_title)
   
@@ -929,7 +949,7 @@ for (r in starting_r:ending_r) {
   
   qPrint("# plots Assemble")
   
-  st_plot1 <- readRDS(paste0(output_plot, "Figure_", figure_number, "_", taxa_levs,"_abundance",custom_name,"_s0_st_plot.rds"))
+  st_plot1 <- readRDS(paste0(output_plot, abundance_stem, "_st_plot.rds"))
   
   
   permDispAnova1 <- pd

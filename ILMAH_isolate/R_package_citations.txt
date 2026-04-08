@@ -2,7 +2,7 @@
 #############################################
  Citation for base 
  #############################################
-  R Core Team (2026). _R: A Language and Environment for Statistical Computing_. R 
+  R Core Team (2026). _R: A Language and 
 
 
 #############################################
@@ -10,9 +10,11 @@
  #############################################
 To cite ape in a publication please use:
 
-  Paradis E, Schliep K (2019). “ape 5.0: an environment for modern phylogenetics and
-  evolutionary analyses in R.” _Bioinformatics_, *35*, 526-528.
-  doi:10.1093/bioinformatics/bty633 <https://doi.org/10.1093/bioinformatics/bty633>.
+  Paradis E, Schliep K (2019). “ape 5.0: an
+  environment for modern phylogenetics and
+  evolutionary analyses in R.” _Bioinformatics_,
+  *35*, 526-528. doi:10.1093/bioinformatics/bty633
+  <https://doi.org/10.1093/bioinformatics/bty633>.
  
 
 
@@ -21,9 +23,11 @@ To cite ape in a publication please use:
  #############################################
 To cite package ‘readxl’ in publications use:
 
-  Wickham H, Bryan J (2025). _readxl: Read Excel Files_.
-  doi:10.32614/CRAN.package.readxl <https://doi.org/10.32614/CRAN.package.readxl>, R
-  package version 1.4.5, <https://CRAN.R-project.org/package=readxl>.
+  Wickham H, Bryan J (2025). _readxl: Read Excel
+  Files_. doi:10.32614/CRAN.package.readxl
+  <https://doi.org/10.32614/CRAN.package.readxl>,
+  R package version 1.4.5,
+  <https://CRAN.R-project.org/package=readxl>.
  
 
 
@@ -32,11 +36,15 @@ To cite package ‘readxl’ in publications use:
  #############################################
 To cite package ‘tidyverse’ in publications use:
 
-  Wickham H, Averick M, Bryan J, Chang W, McGowan LD, François R, Grolemund G, Hayes A,
-  Henry L, Hester J, Kuhn M, Pedersen TL, Miller E, Bache SM, Müller K, Ooms J, Robinson
-  D, Seidel DP, Spinu V, Takahashi K, Vaughan D, Wilke C, Woo K, Yutani H (2019).
-  “Welcome to the tidyverse.” _Journal of Open Source Software_, *4*(43), 1686.
-  doi:10.21105/joss.01686 <https://doi.org/10.21105/joss.01686>.
+  Wickham H, Averick M, Bryan J, Chang W, McGowan
+  LD, François R, Grolemund G, Hayes A, Henry L,
+  Hester J, Kuhn M, Pedersen TL, Miller E, Bache
+  SM, Müller K, Ooms J, Robinson D, Seidel DP,
+  Spinu V, Takahashi K, Vaughan D, Wilke C, Woo K,
+  Yutani H (2019). “Welcome to the tidyverse.”
+  _Journal of Open Source Software_, *4*(43),
+  1686. doi:10.21105/joss.01686
+  <https://doi.org/10.21105/joss.01686>.
  
 
 
@@ -45,9 +53,12 @@ To cite package ‘tidyverse’ in publications use:
  #############################################
 To cite package ‘scales’ in publications use:
 
-  Wickham H, Pedersen T, Seidel D (2025). _scales: Scale Functions for Visualization_.
-  doi:10.32614/CRAN.package.scales <https://doi.org/10.32614/CRAN.package.scales>, R
-  package version 1.4.0, <https://CRAN.R-project.org/package=scales>.
+  Wickham H, Pedersen T, Seidel D (2025). _scales:
+  Scale Functions for Visualization_.
+  doi:10.32614/CRAN.package.scales
+  <https://doi.org/10.32614/CRAN.package.scales>,
+  R package version 1.4.0,
+  <https://CRAN.R-project.org/package=scales>.
  
 
 
@@ -56,8 +67,8 @@ To cite package ‘scales’ in publications use:
  #############################################
 To cite ggplot2 in publications, please use
 
-  H. Wickham. ggplot2: Elegant Graphics for Data Analysis. Springer-Verlag New York,
-  2016.
+  H. Wickham. ggplot2: Elegant Graphics for Data
+  Analysis. Springer-Verlag New York, 2016.
  
 
 
@@ -66,9 +77,12 @@ To cite ggplot2 in publications, please use
  #############################################
 To cite package ‘ggtext’ in publications use:
 
-  Wilke C, Wiernik B (2022). _ggtext: Improved Text Rendering Support for 'ggplot2'_.
-  doi:10.32614/CRAN.package.ggtext <https://doi.org/10.32614/CRAN.package.ggtext>, R
-  package version 0.1.2, <https://CRAN.R-project.org/package=ggtext>.
+  Wilke C, Wiernik B (2022). _ggtext: Improved
+  Text Rendering Support for 'ggplot2'_.
+  doi:10.32614/CRAN.package.ggtext
+  <https://doi.org/10.32614/CRAN.package.ggtext>,
+  R package version 0.1.2,
+  <https://CRAN.R-project.org/package=ggtext>.
  
 
 
@@ -77,27 +91,39 @@ To cite package ‘ggtext’ in publications use:
  #############################################
 To cite ggtree in publications use:
 
-  Guangchuang Yu. (2022). Data Integration, Manipulation and Visualization of
-  Phylogenetic Trees (1st edition). Chapman and Hall/CRC. doi:10.1201/9781003279242
+  Guangchuang Yu. (2022). Data Integration,
+  Manipulation and Visualization of Phylogenetic
+  Trees (1st edition). Chapman and Hall/CRC.
+  doi:10.1201/9781003279242
 
-  Shuangbin Xu, Lin Li, Xiao Luo, Meijun Chen, Wenli Tang, Li Zhan, Zehan Dai, Tommy T.
-  Lam, Yi Guan, Guangchuang Yu. Ggtree: A serialized data object for visualization of a
-  phylogenetic tree and annotation data. iMeta 2022, 4(1):e56. doi:10.1002/imt2.56
+  Shuangbin Xu, Lin Li, Xiao Luo, Meijun Chen,
+  Wenli Tang, Li Zhan, Zehan Dai, Tommy T. Lam, Yi
+  Guan, Guangchuang Yu. Ggtree: A serialized data
+  object for visualization of a phylogenetic tree
+  and annotation data. iMeta 2022, 4(1):e56.
+  doi:10.1002/imt2.56
 
-  Guangchuang Yu. Using ggtree to visualize data on tree-like structures. Current
-  Protocols in Bioinformatics, 2020, 69:e96. doi: 10.1002/cpbi.96
+  Guangchuang Yu. Using ggtree to visualize data
+  on tree-like structures. Current Protocols in
+  Bioinformatics, 2020, 69:e96. doi:
+  10.1002/cpbi.96
 
-  Guangchuang Yu, Tommy Tsan-Yuk Lam, Huachen Zhu, Yi Guan. Two methods for mapping and
-  visualizing associated data on phylogeny using ggtree. Molecular Biology and Evolution
-  2018, 35(2):3041-3043. doi: 10.1093/molbev/msy194
+  Guangchuang Yu, Tommy Tsan-Yuk Lam, Huachen Zhu,
+  Yi Guan. Two methods for mapping and visualizing
+  associated data on phylogeny using ggtree.
+  Molecular Biology and Evolution 2018,
+  35(2):3041-3043. doi: 10.1093/molbev/msy194
 
-  Guangchuang Yu, David Smith, Huachen Zhu, Yi Guan, Tommy Tsan-Yuk Lam. ggtree: an R
-  package for visualization and annotation of phylogenetic trees with their covariates
-  and other associated data. Methods in Ecology and Evolution 2017, 8(1):28-36.
-  doi:10.1111/2041-210X.12628
+  Guangchuang Yu, David Smith, Huachen Zhu, Yi
+  Guan, Tommy Tsan-Yuk Lam. ggtree: an R package
+  for visualization and annotation of phylogenetic
+  trees with their covariates and other associated
+  data. Methods in Ecology and Evolution 2017,
+  8(1):28-36. doi:10.1111/2041-210X.12628
 
-To see these entries in BibTeX format, use 'print(<citation>, bibtex=TRUE)',
-'toBibtex(.)', or set 'options(citation.bibtex.max=999)'. 
+To see these entries in BibTeX format, use
+'print(<citation>, bibtex=TRUE)', 'toBibtex(.)',
+or set 'options(citation.bibtex.max=999)'. 
 
 
 #############################################
@@ -105,16 +131,20 @@ To see these entries in BibTeX format, use 'print(<citation>, bibtex=TRUE)',
  #############################################
 To cite ggtreeExtra in publications use:
 
-  Guangchuang Yu. (2022). Data Integration, Manipulation and Visualization of
-  Phylogenetic Trees (1st edition). Chapman and Hall/CRC.
+  Guangchuang Yu. (2022). Data Integration,
+  Manipulation and Visualization of Phylogenetic
+  Trees (1st edition). Chapman and Hall/CRC.
 
-  S Xu, Z Dai, P Guo, X Fu, S Liu, L Zhou, W Tang, T Feng, M Chen, L Zhan, T Wu, E Hu, Y
-  Jiang, X Bo, G Yu. ggtreeExtra: Compact visualization of richly annotated phylogenetic
-  data. Molecular Biology and Evolution 2021, 38(9):4039-4042. doi:
-  10.1093/molbev/msab166
+  S Xu, Z Dai, P Guo, X Fu, S Liu, L Zhou, W Tang,
+  T Feng, M Chen, L Zhan, T Wu, E Hu, Y Jiang, X
+  Bo, G Yu. ggtreeExtra: Compact visualization of
+  richly annotated phylogenetic data. Molecular
+  Biology and Evolution 2021, 38(9):4039-4042.
+  doi: 10.1093/molbev/msab166
 
-To see these entries in BibTeX format, use 'print(<citation>, bibtex=TRUE)',
-'toBibtex(.)', or set 'options(citation.bibtex.max=999)'. 
+To see these entries in BibTeX format, use
+'print(<citation>, bibtex=TRUE)', 'toBibtex(.)',
+or set 'options(citation.bibtex.max=999)'. 
 
 
 #############################################
@@ -122,9 +152,11 @@ To see these entries in BibTeX format, use 'print(<citation>, bibtex=TRUE)',
  #############################################
 To cite package ‘ggnewscale’ in publications use:
 
-  Campitelli E (2025). _ggnewscale: Multiple Fill and Colour Scales in 'ggplot2'_.
+  Campitelli E (2025). _ggnewscale: Multiple Fill
+  and Colour Scales in 'ggplot2'_.
   doi:10.32614/CRAN.package.ggnewscale
-  <https://doi.org/10.32614/CRAN.package.ggnewscale>, R package version 0.5.2,
+  <https://doi.org/10.32614/CRAN.package.ggnewscale>,
+  R package version 0.5.2,
   <https://CRAN.R-project.org/package=ggnewscale>.
  
 
@@ -134,9 +166,12 @@ To cite package ‘ggnewscale’ in publications use:
  #############################################
 To cite package ‘cowplot’ in publications use:
 
-  Wilke C (2025). _cowplot: Streamlined Plot Theme and Plot Annotations for 'ggplot2'_.
-  doi:10.32614/CRAN.package.cowplot <https://doi.org/10.32614/CRAN.package.cowplot>, R
-  package version 1.2.0, <https://CRAN.R-project.org/package=cowplot>.
+  Wilke C (2025). _cowplot: Streamlined Plot Theme
+  and Plot Annotations for 'ggplot2'_.
+  doi:10.32614/CRAN.package.cowplot
+  <https://doi.org/10.32614/CRAN.package.cowplot>,
+  R package version 1.2.0,
+  <https://CRAN.R-project.org/package=cowplot>.
  
 
 
@@ -145,8 +180,10 @@ To cite package ‘cowplot’ in publications use:
  #############################################
 To cite package ‘patchwork’ in publications use:
 
-  Pedersen T (2025). _patchwork: The Composer of Plots_.
-  doi:10.32614/CRAN.package.patchwork <https://doi.org/10.32614/CRAN.package.patchwork>,
-  R package version 1.3.2, <https://CRAN.R-project.org/package=patchwork>.
+  Pedersen T (2025). _patchwork: The Composer of
+  Plots_. doi:10.32614/CRAN.package.patchwork
+  <https://doi.org/10.32614/CRAN.package.patchwork>,
+  R package version 1.3.2,
+  <https://CRAN.R-project.org/package=patchwork>.
  
 

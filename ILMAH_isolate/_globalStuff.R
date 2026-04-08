@@ -1,13 +1,28 @@
 ########################################### SETUP ############################################
 
-#==================================== Clean Workspace ====================================#
-rm(list = ls())
+get_script_dir <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd_args, value = TRUE)
+  if (length(file_arg) > 0) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg[1]))))
+  }
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    return(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)))
+  }
+  getwd()
+}
+
+script_title <- "global"
+script_description <- "
+Shared setup for the ILMAH isolate workflow.
+Loads helper functions, shared libraries, metadata, palette objects,
+and plotting settings used by the isolate tree script.
+"
+
 set.seed(20240725)
 options(scipen = 999)
 
-#================================ Working Directory + Helper ===============================#
-
-wd <- dirname(normalizePath(rstudioapi::getSourceEditorContext()$path))
+wd <- get_script_dir()
 project_folder <- basename(wd)
 setwd(wd)
 source(file.path(dirname(wd), "helperJ.R"))
@@ -40,28 +55,9 @@ current_date <- format(Sys.Date(), "%Y%m%d")
 
 #================================ Load Data / Objects If Exist =============================#
 
-# qLoad("data_tables/original/Contaminant_Id_Taxa.xlsx")
- qLoad("data_tables/meta.csv")
-# qLoad("data_tables/matrix_names.csv")
-# qLoad("data_tables/ASV_taxa.csv")
-# 
-# if (exists("meta")) {
-#   meta_names <- names(meta)
-#   qPrint(meta_names)
-# }
+qLoad("data_tables/meta.csv")
 
 #======================================= Taxa Levels =======================================#
-
-taxa_levels <- c("Phylum", "Family", "Genus", "Species")
-taxa_plural <- c("Phyla", "Families", "Genera", "Species")
-
-#==================================== Data Set Order =======================================#
-
-if (exists("matrix_names")) {
-  data_set_order <- data_sets <- unique(matrix_names$data_sets)
-}
-
-#================================ Output Folders + DPI =====================================#
 
 set_output()
 dpi <- 300

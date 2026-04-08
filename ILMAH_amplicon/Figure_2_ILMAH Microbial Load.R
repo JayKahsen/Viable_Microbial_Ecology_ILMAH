@@ -1,11 +1,31 @@
 
 #################################### SETUP ######################################
 
-# Load global shared objects, palettes, helper functions
-source(paste0(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)),
-              '/_globalStuff.R'))
+get_script_dir <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd_args, value = TRUE)
 
-script_title <- "ILMAH"
+  if (length(file_arg) > 0) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg[1]))))
+  }
+
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    return(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)))
+  }
+
+  getwd()
+}
+
+source(file.path(get_script_dir(), "_globalStuff.R"))
+
+#................................ script description ...............................#
+script_title <- "Figure 2"
+script_description <- "
+Creates the ILMAH microbial load figure outputs from the metadata-linked
+amplicon-associated load measurements.
+"
+
+#................................ plot settings ...................................#
 options(scipen = 999)
 
 log_limits   <- c(NA, NA)

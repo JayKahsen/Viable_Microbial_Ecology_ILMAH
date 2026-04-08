@@ -1,13 +1,27 @@
 
-
 #################################### SETUP #####################################
-hash_line('=','Functions')
 
-source(paste0(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)), "/_globalStuff.R"))
+get_script_dir <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd_args, value = TRUE)
+  if (length(file_arg) > 0) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg[1]))))
+  }
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    return(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)))
+  }
+  getwd()
+}
+
+source(file.path(get_script_dir(), "_globalStuff.R"))
 
 #=================================== Inputs ===================================#
 
-script_title <- "abundance"
+script_title <- "Figure 5"
+script_description <- "
+Creates the supplemental Figure 5 shotgun abundance panel used by the NMDS
+assembly workflow. Saves the abundance plot as an RDS object and review PNG.
+"
 
 matrix_names <- matrix_names %>%
   filter(taxa_levs == "Species")
@@ -16,7 +30,7 @@ testing = starting_r = ending_r <- 1
 
 figure_number <- "5"
 
-custom_name <- "";treatment_order <- "PMA"
+custom_name <- "_supplemental"#;treatment_order <- "PMA"
 
 parameter_sets <- list(
   set1 = list(
@@ -101,6 +115,10 @@ for (r in starting_r:ending_r) {
   test_across <- c(x_facet_group, y_facet_group)
   
   p_title <- paste0(taxa_levs, "_", script_title, custom_name, "_", data_set)
+  abundance_stem <- paste0(
+    "Figure_", figure_number, "_", taxa_levs, "_abundance",
+    custom_name, "_", data_set
+  )
   
   #============================ Load and filter data ============================#
   
@@ -207,7 +225,7 @@ for (r in starting_r:ending_r) {
     select(rev(everything())) %>%
     ungroup()
   
-  #=================== Label ordering and factor setup ==========================#
+  message('#=================== Label ordering and factor setup ==========================#')
   
   label_new_order <- plot_df %>%
     arrange(plot_order) %>%
@@ -223,7 +241,7 @@ for (r in starting_r:ending_r) {
     arrange(kingdom,desc(rel_abun_label)) %>% 
     pull(label_new) %>%
     unname()
-  
+
   label_new_order=unique(label_new_order)
   label_new_order
   
@@ -232,7 +250,7 @@ for (r in starting_r:ending_r) {
     select(label_new, location, sample_time, everything()) %>%
     arrange(rev(label_new))
   
-  #================================= Plotting =================================#
+  message('#================================= Plotting =================================#')
   
   dodge_pos <- position_dodge(width = 0.8)
   
@@ -245,7 +263,7 @@ for (r in starting_r:ending_r) {
     ) +
     scale_y_discrete(breaks = custom_breaks, labels = custom_labels) +
     facet_grid2(
-      formula(paste("~", x_facet_group)),
+      formula(paste(y_facet_group,"~", x_facet_group)),
       labeller = labeller(
         .rows = as_labeller(palette_label),
         .cols = as_labeller(palette_label)
@@ -279,11 +297,11 @@ for (r in starting_r:ending_r) {
   
   saveRDS(
     st_plot,
-    paste0(output_plot, "Figure_", figure_number, "_", p_title, "_st_plot.rds")
+    paste0(output_plot, abundance_stem, "_st_plot.rds")
   )
   
   ggsave(
-    paste0(output_plot, "Figure_", figure_number, "_", p_title, "_st_plot.png"),
+    paste0(output_plot, abundance_stem, "_st_plot.png"),
     st_plot,
     width = 12
   )
@@ -293,4 +311,6 @@ for (r in starting_r:ending_r) {
 ################################# END ANALYSIS #################################
 
 
-#################################### END #######################################
+################################################################################
+message(paste("310 # FINISHED", script_title))
+################################################################################

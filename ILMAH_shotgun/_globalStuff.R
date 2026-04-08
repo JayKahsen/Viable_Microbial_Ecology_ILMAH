@@ -1,10 +1,28 @@
 ################################### SETUP #####################################
 
-rm(list = ls())
+get_script_dir <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd_args, value = TRUE)
+  if (length(file_arg) > 0) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg[1]))))
+  }
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    return(dirname(normalizePath(rstudioapi::getSourceEditorContext()$path)))
+  }
+  getwd()
+}
+
+script_title <- "global"
+script_description <- "
+Shared setup for the ILMAH shotgun workflow.
+Loads helper functions, shared libraries, metadata, matrix names, palette objects,
+and common plotting settings used by the shotgun scripts.
+"
+
 set.seed(20240725)
 options(scipen = 999)
 
-wd <- dirname(normalizePath(rstudioapi::getSourceEditorContext()$path))
+wd <- get_script_dir()
 project_folder <- basename(wd)
 setwd(wd)
 
@@ -12,7 +30,6 @@ source(file.path(dirname(wd), "helperJ.R"))
 
 qPrint(project_folder)
 
-#library(rstudioapi)
 library(tidyverse)
 library(vegan)
 library(ggtext)
@@ -22,8 +39,10 @@ library(cowplot)
 library(grid)
 library(ggh4x)
 
-libs <- c("rstudioapi","tidyverse","vegan","ggtext","ggpattern","patchwork",
-          "cowplot","grid","ggh4x","ggplot2")
+libs <- c(
+  "rstudioapi", "tidyverse", "vegan", "ggtext", "ggpattern", "patchwork",
+  "cowplot", "grid", "ggh4x", "ggplot2"
+)
 
 
 conflicts()
@@ -35,7 +54,6 @@ current_date <- format(Sys.Date(), "%Y%m%d")
 
 qLoad("data_tables/meta.csv")
 qLoad("data_tables/matrix_names.csv")
-qLoad("data_tables/ASV_taxa.csv")
 
 if (exists("meta")) {
   meta_names <- names(meta)
