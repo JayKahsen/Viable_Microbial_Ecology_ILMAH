@@ -10,8 +10,10 @@ Current local submission artifacts are retained in `Final Figures with supplemen
 
 Outstanding verification:
 
-- Obtain the publisher PDF and supplementary ZIP (downloads returned HTTP 503 during cleanup).
+- Obtain the supplementary ZIP. The user supplied the publisher PDF on 28 December 2026; it is verified and retained in `publication/Viable_microbial_ecology_ILMAH_Boles_2026.pdf`.
 - Compare each main and supplementary figure with the retained submission files and select the matching script versions.
 - Rerun the selected workflow and compare numerical results and rendered figures before merging this branch to main.
 
 Back up the entire local repository, including untracked media, submission files, output caches, and `.git`; this branch alone is not a complete media backup.
+
+Repository naming was corrected on 28 December 2026: GitHub repository ID 1142361532 contained ILMAH but was named Cultivable_is_not_Accountable. It is now correctly named Viable_Microbial_Ecology_ILMAH.
