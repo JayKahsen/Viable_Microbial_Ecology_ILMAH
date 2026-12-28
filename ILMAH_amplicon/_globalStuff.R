@@ -84,6 +84,7 @@ selected_locations <- c(
   "Exercise Module", "Medical Bay", "Plant Production Module", "EVA Module"
 )
 
+traffic_order=c('high','low')
 location_order <- selected_locations
 location <- location_order
 
@@ -113,6 +114,8 @@ qnvPrint(variable_vector)
 #............................... palette_label ................................# 
 
 palette_label <- c(
+  "high"="High Traffic",
+  "low"="Low Traffic",
   "Humidty" = "Humidity",
   "Temp" = "Temp",
   
@@ -184,12 +187,65 @@ palette_label <- c(
 assign_palette(variable_vector)
 
 palette_color <- c(
+  '<i>Pseudomonas</i>' = palette_common[1],
+  '<i>Sphingomonas</i>' = palette_common[2],
+  '<i>Psychrobacter</i>' = palette_common[3],
+  '<i>Pantoea</i>' = palette_common[4],
+  '<i>Stenotrophomonas</i>' = palette_common[5],
+  '<i>Pedobacter</i>' = palette_common[7],
+  'Enterobacteriaceae' = palette_common[8],
+  '<i>Caballeronia</i>' = palette_common[9],
+  '<i>Janthinobacterium</i>' = palette_common[10],
+  '<i>Variovorax</i>' = palette_common[11],
+  '<i>Acinetobacter</i>' = palette_common[13],
+  '<i>Mesorhizobium</i>' = palette_common[14],
+  '<i>Massilia</i>' = palette_common[15],
+  'Burkholderiaceae' = palette_common[16],
+  'Pseudomonadaceae' = palette_common[17],
+  'Rhizobiaceae' = palette_common[19],
+  '<i>Microcella</i>' = palette_common[20],
+  '<i>Dyadobacter</i>' = palette_common[21],
+  '<i>Comamonas</i>' = palette_common[22],
+  'Beijerinckiaceae' = palette_common[23],
+  'Consolidated < 0.2%' = palette_gray[2],
+  
+  '<i>Pseudoclavibacter</i>' = palette_common[25],
+
+  '<i>Cryobacterium</i>' = palette_common[26],
+  
+
+ 
+  
+  
+  
+  
+  
+  '<i>Pseudomonas</i>' = palette_common[1],
+  '<i>Sphingomonas</i>' = palette_common[2],
+  '<i>Psychrobacter</i>' = palette_common[3],
+  '<i>Pantoea</i>' = palette_common[4],
+  '<i>Stenotrophomonas</i>' = palette_common[5],
+  'Burkholderiaceae' = palette_common[7],
+  '<i>Pedobacter</i>' = palette_common[8],
+  'Enterobacteriaceae' = palette_common[9],
+  '<i>Caballeronia</i>' = palette_common[10],
+  '<i>Janthinobacterium</i>' = palette_common[11],
+  'Consolidated < 1.5%' = palette_gray[2],
+  
+  '<i>Acinetobacter</i>' = palette_common[13],
+  'Consolidated < 2.3%' = palette_gray[2],
+  
+  
+  "high"='magenta',
+  "low"='cyan',
+  "high"=palette_red[3],
+  "low"=palette_gold[4],
   "Humidty" = "green",
   "Temp" = "red",
   
   "Entrance" = palette_green[3],
   "Kitchen" = palette_purple[4],
-  "Bathroom Wall" = palette_gold[3],
+  "Bathroom" = palette_gold[3],
   "Crew Quarters" = palette_blue[3],
   "Exercise Module" = palette_purple[2],
   "Medical Bay" = palette_red[2],
@@ -272,6 +328,7 @@ palette_shape <- c(
   "Bacterial_dPCR" = 22,
   "ATP_RLU" = 17,
   "Fungal_CFU" = 15,
+  "Bacterial_CFU" = 15,
   
   "PMA" = 23,
   "No PMA" = 21,

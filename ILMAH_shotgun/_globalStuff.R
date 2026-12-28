@@ -110,6 +110,8 @@ qnvPrint(variable_vector)
 #............................... palette_label ................................# 
 
 palette_label <- c(
+  "high"="High Traffic",
+  "low"="Low Traffic",
   "Humidty" = "Humidity",
   "Temp" = "Temp",
   
@@ -212,6 +214,80 @@ palette_label <- c(
 assign_palette(variable_vector)
 
 palette_color <- c(
+
+  
+  'Yersiniaceae' = palette_green[4],
+  '<i>Rahnella</i>' = palette_red[4],
+  'Oxalobacteraceae' = palette_gold[4],
+  'Erwiniaceae' = palette_green[3],
+  'Burkholderiaceae' = palette_red[3],
+  '<i>Duffyella gerundensis</i>' = palette_gold[3],
+  '<i>Pseudomonas grimontii</i>' = palette_green[2],
+  '<i>Delftia</i>' = palette_red[2],
+  'Alcaligenaceae' = palette_gold[2],
+  '<i>Mycobacteroides</i>' = palette_green[1],
+  '<i>Pseudomonas caspiana</i>' = palette_red[1],
+  '<i>Aeromicrobium fastidiosum</i>' = palette_gold[1],
+  
+  'Tremellales' = palette_blue[4],
+  'Tremellomycetes' = palette_purple[4],
+  'Cryptococcaceae' = palette_blue[3],
+  'Basidiomycota' = palette_purple[3],
+  '<i>Cryptococcus</i>' = palette_blue[2],
+  '<i>Alternaria</i>' = palette_purple[2],
+  '<i>Penicillium</i>' = palette_blue[1],
+  
+  '<i>Tanacetum cinerariifolium</i>' = palette_gray[4],
+  'Consolidated < 1.1%' = palette_gray[2],
+  
+  '<i>Achromobacter aestuarii</i>' = palette_gold[5],
+
+  
+
+  
+  
+  'Yersiniaceae' = palette_common[1],
+  '<i>Rahnella</i>' = palette_common[2],
+  'Oxalobacteraceae' = palette_common[3],
+  'Erwiniaceae' = palette_common[4],
+  'Burkholderiaceae' = palette_common[5],
+  '<i>Duffyella gerundensis</i>' = palette_common[7],
+  '<i>Pseudomonas grimontii</i>' = palette_common[8],
+  '<i>Delftia</i>' = palette_common[9],
+  'Alcaligenaceae' = palette_common[10],
+  '<i>Mycobacteroides</i>' = palette_common[11],
+  '<i>Pseudomonas caspiana</i>' = palette_common[13],
+  '<i>Aeromicrobium fastidiosum</i>' = palette_common[14],
+  'Tremellales' = palette_common[15],
+  'Tremellomycetes' = palette_common[16],
+  'Cryptococcaceae' = palette_common[17],
+  'Basidiomycota' = palette_common[19],
+  '<i>Cryptococcus</i>' = palette_common[20],
+  '<i>Tanacetum cinerariifolium</i>' = palette_common[21],
+  '<i>Alternaria</i>' = palette_common[22],
+  '<i>Penicillium</i>' = palette_common[23],
+  'Consolidated < 1.1%' = palette_gray[2],
+  
+  'Yersiniaceae' = palette_common[1],
+  '<i>Rahnella</i>' = palette_common[2],
+  'Oxalobacteraceae' = palette_common[3],
+  'Erwiniaceae' = palette_common[4],
+  'Burkholderiaceae' = palette_common[5],
+  'Tremellales' = palette_common[7],
+  'Tremellomycetes' = palette_common[8],
+  'Cryptococcaceae' = palette_common[9],
+  'Basidiomycota' = palette_common[10],
+  '<i>Tanacetum cinerariifolium</i>' = palette_common[11],
+  'Consolidated < 2.4%' = palette_gray[2],
+  
+  'Alcaligenaceae' = palette_common[13],
+  'Consolidated < 2.4%' = palette_gray[2],
+  
+  "high"='magenta',
+  "low"='cyan',
+  "high"=palette_green[5],
+  "low"=palette_gold[5],
+  
   "Humidty" = "green",
   "Temp" = "red",
   

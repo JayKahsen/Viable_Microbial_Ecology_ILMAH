@@ -358,9 +358,9 @@ for (r in starting_r:ending_r) {
         geom_richtext(
           data = plot_df2 %>% filter(significance == "ns" | is.na(significance)),
           aes(x = 1.5, y = y_p_label, label = p_label),
-          color = "gray50",
+          color = "gray30",
           inherit.aes = FALSE,
-          fill = scales::alpha("gray90", 0.05),
+          fill = scales::alpha("gray95", 0.1),
           show.legend = FALSE,
           hjust = 0.5,
           vjust = 1,
@@ -507,7 +507,20 @@ combined_plot <- (p1 / p2 / p3 / p4) +
 ggsave(paste0(output_plot,'Figure_',figure_number,'_',p_title,'_',current_date,'.png'),combined_plot,width=20,height=10,dpi=dpi)
 ggsave(paste0(output_plot,'Figure_',figure_number,'_',p_title,'_',current_date,'.pdf'),combined_plot,width=20,height=10,dpi=dpi)
 
-
+ggsave(
+  paste0(output_plot,'Figure_',figure_number,'_',p_title,'_',current_date,'.tiff'),
+  combined_plot,width=20,height=10,
+  units = "in",dpi = 600,device = "tiff",compression = "lzw"
+)
+ggsave(
+  paste0(output_plot, 'Figure_', figure_number, '_', p_title, '_', current_date, '.jpg'),
+  combined_plot,
+  width = 20,
+  height = 10,
+  units = "in",
+  dpi = 600,
+  device = "jpeg"
+)
 #################################### END #####################################
 
 ############################################################################

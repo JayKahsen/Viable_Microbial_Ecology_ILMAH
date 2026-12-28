@@ -925,6 +925,149 @@ qLoad <- function(file_path) {
   }
 }
 
+
+################################################################################
+write_formatted_excel <- function(df, file_path, sheet_name = "Sheet1") {
+  wb <- openxlsx::createWorkbook()
+  openxlsx::addWorksheet(wb, sheet_name)
+  openxlsx::writeData(wb, sheet = sheet_name, x = df, withFilter = TRUE)
+
+  header_style <- openxlsx::createStyle(
+    textDecoration = "bold",
+    halign = "center",
+    valign = "center"
+  )
+
+  body_style <- openxlsx::createStyle(
+    halign = "center",
+    valign = "center"
+  )
+
+  p_value_style <- openxlsx::createStyle(
+    halign = "center",
+    valign = "center",
+    numFmt = "0.000000"
+  )
+
+  openxlsx::addStyle(
+    wb, sheet = sheet_name, style = header_style,
+    rows = 1, cols = seq_len(ncol(df)), gridExpand = TRUE, stack = TRUE
+  )
+
+  if (nrow(df) > 0) {
+    openxlsx::addStyle(
+      wb, sheet = sheet_name, style = body_style,
+      rows = 2:(nrow(df) + 1), cols = seq_len(ncol(df)),
+      gridExpand = TRUE, stack = TRUE
+    )
+
+    p_value_cols <- which(grepl("(^p$)|(^p_value$)|(_p_value$)|(\\.p\\.value$)|(^p\\.value$)|(^adj\\.p\\.value$)|(^anova\\.p\\.value$)",
+      names(df), ignore.case = TRUE))
+    if (length(p_value_cols) > 0) {
+      openxlsx::addStyle(
+        wb, sheet = sheet_name, style = p_value_style,
+        rows = 2:(nrow(df) + 1), cols = p_value_cols,
+        gridExpand = TRUE, stack = TRUE
+      )
+    }
+  }
+
+  openxlsx::freezePane(wb, sheet = sheet_name, firstRow = TRUE)
+  openxlsx::setColWidths(wb, sheet = sheet_name, cols = seq_len(ncol(df)), widths = "auto")
+  openxlsx::saveWorkbook(wb, file = file_path, overwrite = TRUE)
+}
+
+################################################################################
+write_formatted_workbook <- function(sheet_list, file_path) {
+  wb <- openxlsx::createWorkbook()
+
+  header_style <- openxlsx::createStyle(
+    textDecoration = "bold",
+    halign = "center",
+    valign = "center",
+    border = "TopBottomLeftRight",
+    fgFill = "#1F4E78",
+    fontColour = "#FFFFFF",
+    wrapText = TRUE
+  )
+
+  body_style <- openxlsx::createStyle(
+    halign = "center",
+    valign = "center",
+    border = "TopBottomLeftRight"
+  )
+
+  text_left_style <- openxlsx::createStyle(
+    halign = "left",
+    valign = "center",
+    border = "TopBottomLeftRight"
+  )
+
+  p_value_style <- openxlsx::createStyle(
+    halign = "center",
+    valign = "center",
+    border = "TopBottomLeftRight",
+    numFmt = "0.000000"
+  )
+
+  for (sheet_name in names(sheet_list)) {
+    df <- sheet_list[[sheet_name]]
+    if (is.null(df)) {
+      next
+    }
+
+    openxlsx::addWorksheet(wb, sheet_name)
+    openxlsx::writeData(wb, sheet = sheet_name, x = df, withFilter = TRUE)
+
+    if (ncol(df) > 0) {
+      openxlsx::addStyle(
+        wb, sheet = sheet_name, style = header_style,
+        rows = 1, cols = seq_len(ncol(df)), gridExpand = TRUE, stack = TRUE
+      )
+
+      if (nrow(df) > 0) {
+        openxlsx::addStyle(
+          wb, sheet = sheet_name, style = body_style,
+          rows = 2:(nrow(df) + 1), cols = seq_len(ncol(df)),
+          gridExpand = TRUE, stack = TRUE
+        )
+
+        left_cols <- which(names(df) %in% c("taxon", "sample_time", "treatment", "label_new2", "location", "feature"))
+        if (length(left_cols) > 0) {
+          openxlsx::addStyle(
+            wb, sheet = sheet_name, style = text_left_style,
+            rows = 2:(nrow(df) + 1), cols = left_cols,
+            gridExpand = TRUE, stack = TRUE
+          )
+        }
+
+        p_value_cols <- which(grepl("(^p$)|(^p_value$)|(_p_value$)|(\\.p\\.value$)|(^p\\.value$)|(^adj\\.p\\.value$)|(^anova\\.p\\.value$)",
+          names(df), ignore.case = TRUE))
+        if (length(p_value_cols) > 0) {
+          openxlsx::addStyle(
+            wb, sheet = sheet_name, style = p_value_style,
+            rows = 2:(nrow(df) + 1), cols = p_value_cols,
+            gridExpand = TRUE, stack = TRUE
+          )
+        }
+      }
+
+      openxlsx::freezePane(wb, sheet = sheet_name, firstRow = TRUE)
+      openxlsx::setRowHeights(wb, sheet = sheet_name, rows = 1, heights = 28)
+      openxlsx::setColWidths(wb, sheet = sheet_name, cols = seq_len(ncol(df)), widths = "auto")
+
+      if (ncol(df) >= 1) {
+        openxlsx::setColWidths(wb, sheet = sheet_name, cols = 1, widths = 28)
+      }
+      if (ncol(df) >= 2 && names(df)[2] %in% c("taxon", "sample_time")) {
+        openxlsx::setColWidths(wb, sheet = sheet_name, cols = 2, widths = 18)
+      }
+    }
+  }
+
+  openxlsx::saveWorkbook(wb, file = file_path, overwrite = TRUE)
+}
+################################################################################
 ################################################################################
 vPrint <- function(x) {
   cat("c(", paste0("'", x, "'", collapse = ","), ")")
@@ -2029,7 +2172,7 @@ combine_keep_top10 <- function(df = df_matrix, averaging_columns = c("location")
     ungroup() %>% 
     distinct(feature,feature_average) %>% 
     arrange(desc(feature_average)) %>% 
-    slice_head(n = 10)
+    slice_head(n = 20)
   
   less_than <- min(round(df_top10$feature_average / 0.01, 1), na.rm = TRUE)
   consolidated_name <- paste0(name_prefix, " < ", less_than, "%")
@@ -2602,4 +2745,91 @@ create_directory <- function(dir_path) {
     message("Directory already exists: ", dir_path)
   }
 }
+################################################################################
+################################################################################
+qSave <- function(x,
+                  plot = NULL,
+                  folder = NULL,
+                  ext = "png",
+                  dpi = NULL,
+                  plot_width = NULL,
+                  plot_height = NULL,
+                  limitsize = TRUE,
+                  show_plot = TRUE) {
+  # Example: qSave("hambone", ext = c("png","pdf","svg","rds"))
+  
+  ext <- tolower(gsub("^\\.", "", ext))
+  ext <- as.character(ext)
+  
+  # Case 1: x is a plot object
+  if (inherits(x, "ggplot")) {
+    plot <- x
+    name <- deparse(substitute(x))
+  }
+  
+  # Case 2: x is a name (character)
+  if (is.character(x)) {
+    name <- x
+    plot <- if (is.null(plot)) ggplot2::last_plot() else plot
+  }
+  
+  if (is.null(plot) || is.null(name)) {
+    stop("qSave() requires either a ggplot object or a character name.")
+  }
+  
+  # Resolve output folder
+  if (is.null(folder)) {
+    folder <- get("output_plot", envir = parent.frame())
+  }
+  
+  # Pull defaults from environment if present
+  if (is.null(plot_width)  && exists("plot_width",  envir = parent.frame()))
+    plot_width  <- get("plot_width",  envir = parent.frame())
+  if (is.null(plot_height) && exists("plot_height", envir = parent.frame()))
+    plot_height <- get("plot_height", envir = parent.frame())
+  if (is.null(dpi) && exists("dpi", envir = parent.frame()))
+    dpi <- get("dpi", envir = parent.frame())
+  
+  out_files <- character(0)
+  
+  for (ext_i in ext) {
+    
+    filename <- paste0(folder, name, ".", ext_i)
+    qPrint(filename)
+    out_files <- c(out_files, filename)
+    
+    # RDS: save the ggplot object directly
+    if (ext_i == "rds") {
+      saveRDS(plot, file = filename)
+      next
+    }
+    
+    args <- list(
+      filename  = filename,
+      plot      = plot,
+      limitsize = limitsize
+    )
+    
+    if (!is.null(plot_width))  args$width  <- plot_width
+    if (!is.null(plot_height)) args$height <- plot_height
+    
+    # Raster formats (dpi only applies there)
+    if ((ext_i %in% c("png", "jpg", "jpeg", "tiff", "bmp")) && !is.null(dpi)) {
+      args$dpi <- dpi
+    }
+    
+    # Vector formats
+    if (ext_i == "svg") args$device <- "svg"
+    if (ext_i == "pdf") args$device <- "pdf"
+    
+    do.call(ggplot2::ggsave, args)
+  }
+  
+  if (isTRUE(show_plot)) print(plot)
+  
+  invisible(out_files)
+}
+
+
+
 ################################################################################

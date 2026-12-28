@@ -81,6 +81,7 @@ selected_locations <- c(
 )
 
 location_order <- selected_locations
+loc_order <- c("EN", "KI", "BM", "CQ","EX", "MB", "PP","EV", "FC", "NC", "RF")
 order_vector <- unique(location_order, sample_time_order)
 location <- location_order
 
@@ -115,7 +116,7 @@ palette_label <- c(
   "Crew Quarters" = "Crew Quarters",
   "Exercise Module" = "Exercise Module",
   "Medical Bay" = "Medical Bay",
-  "Plant Production Module" = "Plant Production Module",
+  "Plant Production Module" = "Plant Module",
   "EVA Module" = "EVA Module",
   "No PMA" = "No PMA",
   "NA" = "NTC",
@@ -124,8 +125,57 @@ palette_label <- c(
   "PMA" = "PMA",
   "Extraction Blank No PMA" = "Extraction Blank No PMA",
   "no template control" = "no template control",
+  'Day 0'='Day 0',
+  'Day 5'='Day 5',
+  'Day 10'='Day 10',
+  'Day 15'='Day 15',
+  'Day 20'='Day 20',
   "default" = "default"
 )
+
+palette_label_4abbrev <- c(
+  "space" = "",
+
+
+  "Entrance" = "Entrance (EN)",
+  "Kitchen" = "Kitchen (KI)",
+  "Bathroom" = "Bathroom (BM)",
+  "Crew Quarters" = "Crew Quarters (CQ)",
+  "Exercise Module" = "Exercise Module (EX)",
+  "Medical Bay" = "Medical Bay (MB)",
+  "Plant Production Module" = "Plant Module (PP)",
+  "EVA Module" = "EVA Module (EV)",
+  "Field Control" = "Field Control (FC)",
+  "Negative Control" = "Negative Control (NC)",
+  "Reference" = NA,
+
+  'Day 0'='Day 0 (0)',
+  'Day 5'='Day 5 (1)',
+  'Day 10'='Day 10 (2)',
+  'Day 15'='Day 15 (3)',
+  'Day 20'='Day 20 (4)',
+  "default" = "default"
+)
+palette_label_abbrev <- c(
+  "Field Control" = "FC",
+  "Negative Control" = "NC",
+  "Entrance" = "EN",
+  "Kitchen" = "KI",
+  "Bathroom" = "BM",
+  "Crew Quarters" = "CQ",
+  "Exercise Module" = "EX",
+  "Medical Bay" = "MB",
+  "Plant Production Module" = "PP",
+  "EVA Module" = "EV",
+  
+  'Day 0'='Day 0 (0)',
+  'Day 5'='Day 5 (1)',
+  'Day 10'='Day 10 (2)',
+  'Day 15'='Day 15 (3)',
+  'Day 20'='Day 20 (4)',
+  "default" = "default"
+)
+
 
 assign_palette(variable_vector)
 
@@ -149,14 +199,25 @@ palette_color <- c(
   "PMA" = palette_common[15],
   "Extraction Blank No PMA" = palette_common[16],
   "no template control" = palette_common[17],
+  'Day 0'=palette_blue[1],
+  'Day 5'=palette_blue[2],
+  'Day 10'=palette_blue[3],
+  'Day 15'=palette_blue[4],
+  'Day 20'=palette_blue[5],
   "default" = "white"
 )
 
 #................................. palette linetype ........................................#
 
 palette_linetype <- c("default" = "solid")
-palette_shape <- c("default" = 21)
+palette_shape <- c(  'Day 0'='0',
+                     'Day 5'='1',
+                     'Day 10'='2',
+                     'Day 15'='3',
+                     'Day 20'='4',
+                     "default" = 'P')
 palette_pattern <- c("default" = "none")
+palette_size <- c("default" = 3)
 
 #================================ Themes + Plotting Wrapper ================================#
 
