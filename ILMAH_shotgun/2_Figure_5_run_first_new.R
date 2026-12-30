@@ -108,33 +108,33 @@ if (exists("testing")) {
 }
 
 for (r in starting_r:ending_r) {
-  
+
   #============================= Dataset selection ==============================#
-  
+
   taxa_levs <- matrix_names[r, "taxa_levs"]
   data_set <- matrix_names[r, "data_sets"]
-  
+
   list2env(
     parameter_sets[[paste0("set", match(data_set, data_set_order))]],
     envir = .GlobalEnv
   )
-  
+
   groups <- c("filter1_group", "y_axis_group", "x_facet_group", "y_facet_group")
-  
+
   for (var in groups) {
     group_value <- get(var)
     assign(paste0(var, "_order"), get(paste0(group_value, "_order")))
   }
-  
+
   grouping_columns <- c(y_axis_group, x_facet_group, y_facet_group)
   test_across <- c(x_facet_group, y_facet_group)
   output_stem <- paste0(
     "Figure_", figure_number, "_", taxa_levs, "_abundance",
     custom_name
   )
-  
+
   #============================ Load and filter data ============================#
-  
+
   df_matrix1 <- read.csv(matrix_names[r, "file_path"], check.names = FALSE, row.names = 1) %>%
     t() %>%
     as.data.frame() %>%
@@ -144,33 +144,33 @@ for (r in starting_r:ending_r) {
     filter(.data[[x_facet_group]] %in% x_facet_group_order) %>%
     filter(.data[[y_axis_group]] %in% y_axis_group_order) %>%
     ungroup()
-  
+
   #======================= Matrix prep and top features =========================#
-  
+
   df_matrix2 <- df_matrix1 %>%
     imPlode_sample_name() %>%
     mutate_all(as.numeric) %>%
     select(which(colSums(.) > 0))
-  
+
   df_matrix <- combine_keep_top10(
     df = df_matrix2,
     averaging_columns = c("location", "sample_time", "treatment")
   )
-  
+
   feature_names <- names(df_matrix)
-  
+
   kw_group_results <- Kruskal_Mann_Whitney_Test(
     df = df_matrix,
     testing_group = y_axis_group,
     category_group = test_across
   )
-  
+
   feature_labels_df <- feature_labels(y_facet_group, averaging_group = x_facet_group)
-  
+
   y_axis_group_order <- rev(y_axis_group_order)
-  
+
   #====================== Long format for plotting data =========================#
-  
+
   plot_ind_df <- df_matrix %>%
     xPlode_sample_name() %>%
     pivot_longer(
@@ -196,7 +196,7 @@ for (r in starting_r:ending_r) {
     mutate(!!sym(y_axis_group) := factor(!!sym(y_axis_group), levels = y_axis_group_order)) %>%
     mutate(!!sym(x_facet_group) := factor(!!sym(x_facet_group), levels = x_facet_group_order)) %>%
     ungroup()
-  
+
   plot_df <- plot_ind_df %>%
     group_by(feature, across(any_of(grouping_columns))) %>%
     summarize(
@@ -244,9 +244,9 @@ for (r in starting_r:ending_r) {
     group_by(label_new,location)%>%
     mutate(mean_day=mean(mean_rel_abun))%>%
     ungroup()
- 
+
   #=================== Label ordering and factor setup ==========================#
-  
+
   label_new_order <- plot_df %>%
     arrange(plot_order) %>%
     select(feature, label_new,rel_abun_label) %>%
@@ -258,13 +258,13 @@ for (r in starting_r:ending_r) {
         TRUE ~ "Other"
       )
     ) %>%
-    arrange(kingdom,desc(rel_abun_label)) %>% 
+    arrange(kingdom,desc(rel_abun_label)) %>%
     pull(label_new) %>%
     unname()
-  
+
   label_new_order=unique(label_new_order)
   label_new_order
-  
+
   plot_df <- plot_df %>%
     mutate(label_new = factor(label_new, levels = rev(label_new_order))) %>%
     mutate(label_num = as.integer(label_new)) %>%
@@ -273,7 +273,7 @@ for (r in starting_r:ending_r) {
     ungroup()
   message('#================================= Plotting =================================#')
   assign_palette(label_new_order)
-  
+
   #palette_new <- setNames(
   #  palette_common[seq_along(rev(label_new_order))],
   #  rev(label_new_order)
@@ -324,7 +324,7 @@ for (r in starting_r:ending_r) {
       #labels = palette_label,
       na.translate = FALSE#,
       # guide = guide_legend(reverse = TRUE)
-    ) 
+    )
 
   print(st_plot)
   ######################################################
@@ -344,8 +344,8 @@ for (r in starting_r:ending_r) {
     st_plot,
     width = plot_width,height=plot_height
   )
-  
-  
+
+
   ggsave(
     paste0(output_plot, output_stem, ".tiff"),
     st_plot,width = plot_width,height = plot_height,
@@ -353,7 +353,7 @@ for (r in starting_r:ending_r) {
   )
 
 
-  
+
 } # end loop over r
 
 ################################# END ANALYSIS #################################
@@ -478,7 +478,7 @@ freezePane(wb, "Supplemental Table", firstActiveRow = 5, firstActiveCol = 2)
 
 saveWorkbook(
   wb,
-  paste0(output_data, "Supplemental_Table_S", figure_number, "_", taxa_levs, "_relative_abundance.xlsx"),
+  paste0(output_plot, "Supplemental_Table_S", figure_number, "_", taxa_levs, "_relative_abundance.xlsx"),
   overwrite = TRUE
 )
 

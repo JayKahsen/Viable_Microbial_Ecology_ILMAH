@@ -1,19 +1,10 @@
-# Current local workflow snapshot
+# Workflow audit
 
-This branch (`publication-audit-2026-12-28`) preserves the current local R scripts and tracked inputs from the former Out for Review folder. It is not yet certified as a reproduction of the published article. The main branch retains the prior workflow plus the publication status documentation.
+The current workflow is preserved on `publication-audit-2026-12-28`. See `PUBLICATION_VALIDATION.md` for completed comparisons and remaining Figure 8/supplement gaps. Main has the earlier workflow and publication status documentation; the audit branch has the selected later scripts and execution repairs.
 
-The paper is Boles et al., Microbiome 14, 291 (2026), DOI [10.1186/s40168-026-02516-4](https://doi.org/10.1186/s40168-026-02516-4). The publisher confirms publication on 28 September and a version of record dated 16 December 2026. The article identifies this GitHub repository as the source for scripts and processed tables.
+GitHub repository ID 1142361532 contained ILMAH but was named Cultivable_is_not_Accountable. Its name was restored to Viable_Microbial_Ecology_ILMAH on 28 December 2026, matching the article. The separate local Cultivable project remains under review and was not overwritten or uploaded into this repository.
 
-The previous GitHub workflow was committed on 8 April 2026. Local revisions include July microbial-load figures, revised genus/species abundance and NMDS layouts, several isolate-tree versions, and a species-level Figure 7. File modification dates alone do not establish which version was published. Alternative scripts remain available until that comparison is complete.
+Twenty-four superseded R scripts were compressed and SHA-256 verified in `local_history/superseded_scripts.zip`. Forty-three old dated figures were removed from active output folders only after verifying that exact copies were retained in the pre-run output archive. Original manual artwork/media are in local_history. Do not delete local_history from the annual backup.
 
-Current local submission artifacts are retained in `Final Figures with supplemental/`; Figure 1 and Figure 7 include manually assembled artwork. Drone footage and other large original media are local backup material, not required R-package dependencies. No scientific calculations were changed during folder cleanup.
 
-Outstanding verification:
-
-- Obtain the supplementary ZIP. The user supplied the publisher PDF on 28 December 2026; it is verified and retained in `publication/Viable_microbial_ecology_ILMAH_Boles_2026.pdf`.
-- Compare each main and supplementary figure with the retained submission files and select the matching script versions.
-- Rerun the selected workflow and compare numerical results and rendered figures before merging this branch to main.
-
-Back up the entire local repository, including untracked media, submission files, output caches, and `.git`; this branch alone is not a complete media backup.
-
-Repository naming was corrected on 28 December 2026: GitHub repository ID 1142361532 contained ILMAH but was named Cultivable_is_not_Accountable. It is now correctly named Viable_Microbial_Ecology_ILMAH.
+Update, 29 December 2026: the final publisher supplementary PDF was downloaded and archived as `publication/ILMAH_published_supplement.pdf`. Supplemental Figures S2/S3 were visually compared: abundance patterns, ordination structure, stress values and displayed test values closely agree. Export proportions differ; the S3 test-table text overlap is also present in the published reference. S1 is manual artwork; S4 is a functional heatmap whose generating workflow remains unavailable, like main Figure 8. The earlier missing-supplement download limitation is resolved.

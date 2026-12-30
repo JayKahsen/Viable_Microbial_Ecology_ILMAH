@@ -1,0 +1,102 @@
+[
+  {
+    "path": "ILMAH_amplicon/data_tables/matrix_names.csv",
+    "sha256": "49b9f2fe37cf44b18023dd90120fe932cd828af5ae7d82c099c1a8266a1ebaf4"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/meta.csv",
+    "sha256": "9e6eafa551da44c6c832de26cda1aba545c87d7cc683af19ed226a3028a10a1f"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/sample_reads.csv",
+    "sha256": "372415676bedb6a4d0101af6f47d0edac50e20c52dd18a065b2bef15ab002311"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/original/Rarefied_Class_10000.tsv",
+    "sha256": "93f8b6971bb17562a91529f4d024df0ee665a9ccecdb9d047235dd32a9aff93c"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/original/Rarefied_Family_10000.tsv",
+    "sha256": "d269b724258ceeed5efba4e6b33ff02ee26ba09c1e01bbe4b972360af87d7bf3"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/original/Rarefied_FeatureTable_10000.tsv",
+    "sha256": "1ccbc63db75dbe655595fd65d422980b503f6af0df5d0211da1aa0df0e9bfb66"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/original/Rarefied_Genus_10000.tsv",
+    "sha256": "d32671c934a713992ca84d6254a8f3ab1c1b8b9d1244afe24fbf66c40fd9718a"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/original/Rarefied_Order_10000.tsv",
+    "sha256": "13e170cd0c56b132a00b8c95c40f54ee6cc3a068f8d708c6792fb812890467bf"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/original/Rarefied_Phylum_10000.tsv",
+    "sha256": "3a466594b6a5ab137bc78ded406a479fe10297d340c4f9d6baa3f7a2392a8fc2"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/working_matrix/working_matrix_ASV.csv",
+    "sha256": "b32cfcf1f74f3ffbb562cd9b8a1dee439817bb2cb90dd94c8ddb5f438b14a908"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/working_matrix/working_matrix_Class.csv",
+    "sha256": "48437bf600ac751634af1532e3614e35a94153e577f677836e55ee7c15835bac"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/working_matrix/working_matrix_Family.csv",
+    "sha256": "54fc9486c50f9c007b17720e6b21dea2ba39bea360096b4a9fa6e68d9e874a16"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/working_matrix/working_matrix_Genus.csv",
+    "sha256": "bfa5cb202658aafce7d247ead934ab2a2fa42565db3155f0cce405530e71074e"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/working_matrix/working_matrix_Order.csv",
+    "sha256": "1cd0db1ec4edd2ed3d480f4a8800774155f2ccbc3029af354e2f598f0bbd9fff"
+  },
+  {
+    "path": "ILMAH_amplicon/data_tables/working_matrix/working_matrix_Phylum.csv",
+    "sha256": "c6ed8a6a56dbdedea8f638eca775e08a776facc6f61bdb9ca1e53fc99e73065c"
+  },
+  {
+    "path": "ILMAH_isolate/data_tables/meta.csv",
+    "sha256": "8b9bf7d894e250fb816728e9c5b7bb02564e760e0ed1202342ba4944bc3e222f"
+  },
+  {
+    "path": "ILMAH_isolate/data_tables/Newick Export_ILMAH-bootstrap.nwk",
+    "sha256": "1f9a765692c11027454e24710e161f6adb21382c286659e823c0f4fa267d5610"
+  },
+  {
+    "path": "ILMAH_isolate/data_tables/original/AnnotationTable_CleanOrganisms_V2_19AUG25.xlsx",
+    "sha256": "fe39e31d8713ab646c7c665b7c0d842c8ec0fc4d53a8c7562388792bb04e25d0"
+  },
+  {
+    "path": "ILMAH_shotgun/data_tables/AnnotationTable_CleanOrganisms.xlsx",
+    "sha256": "93d4e953789fb5e77562640676ce9d41a84c80234862101df98e58048ff928dc"
+  },
+  {
+    "path": "ILMAH_shotgun/data_tables/BSL2_taxa_deselect.xlsx",
+    "sha256": "73a8df8d9a5c84eb399a786a2a20c0db66e1c8c17c3f0723020bd60982f5680c"
+  },
+  {
+    "path": "ILMAH_shotgun/data_tables/matrix_names.csv",
+    "sha256": "e1ea3a6b249b8612c5d896a9bafeb996ca0bee49a390d603a4f04cc72148ac3b"
+  },
+  {
+    "path": "ILMAH_shotgun/data_tables/meta.csv",
+    "sha256": "1c15648444b3aec86a85307ac1e863054ec61fe41e5ec7ed21a4bbfc341b1837"
+  },
+  {
+    "path": "ILMAH_shotgun/data_tables/sample_reads.csv",
+    "sha256": "40bd2eca75981f7f9638c798c6b2900e8dcada4c6e639d0b041fbe89a31ed8d5"
+  },
+  {
+    "path": "ILMAH_shotgun/data_tables/original/otu_final_raw_abundance.xlsx",
+    "sha256": "b440cb97cd1f74a08f08e94337ac26396be07be627cd22621f9761b42304af49"
+  },
+  {
+    "path": "ILMAH_shotgun/data_tables/working_matrix/working_matrix_Species.csv",
+    "sha256": "9ce1e552d3e07b74c6473003561ae74c71c6d87928d0e603c609f0fd714710c6"
+  }
+]

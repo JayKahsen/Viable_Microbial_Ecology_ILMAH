@@ -1,6 +1,9 @@
 #################################### SETUP #####################################
 
 get_script_dir <- function() {
+  for (frame in rev(sys.frames())) {
+    if (!is.null(frame$ofile)) return(dirname(normalizePath(frame$ofile)))
+  }
   cmd_args <- commandArgs(trailingOnly = FALSE)
   file_arg <- grep("^--file=", cmd_args, value = TRUE)
   if (length(file_arg) > 0) {
@@ -30,12 +33,12 @@ similarity_note <- paste("* denotes <", percent_similar_threshold, "similarity w
 #library(ape)
 #library(ggtree)
 #library(ggtreeExtra)
-tree <- read.tree("data_tables/Newick Export_ILMAH-bootstrap.nwk") 
+tree <- read.tree("data_tables/Newick Export_ILMAH-bootstrap.nwk")
 tree$Nmode
 
-meta <- read_excel("data_tables/original/AnnotationTable_CleanOrganisms_V2_19AUG25.xlsx", sheet = "Clean bac isolates")%>% 
-  rename(location=Location,sample_time='Sampling Date')%>% 
-  mutate(label = paste0("IL_", sub(".*_", "", Sample))) %>% 
+meta <- read_excel("data_tables/original/AnnotationTable_CleanOrganisms_V2_19AUG25.xlsx", sheet = "Clean bac isolates")%>%
+  rename(location=Location,sample_time='Sampling Date')%>%
+  mutate(label = paste0("IL_", sub(".*_", "", Sample))) %>%
   mutate(location = case_when(
     location=='Crew Sleeping Quarters (subbed for Laundry area)'~'Crew Quarters',
     location=='Bathroom Wall'~'Bathroom',
@@ -49,7 +52,7 @@ vPrint(location_order)
 #=============================== Plot Settings ================================#
 
 theme_common <- theme_global(base_size = 11) +
-  theme(      
+  theme(
     axis.title.x = element_markdown(size = rel(1.5),margin = margin(t = 10)),
     axis.title.y = element_markdown(size = rel(1.5),margin = margin(r = 10)),
     panel.grid.major = element_line(color='gray85',size=.25),
@@ -76,12 +79,12 @@ df_boot_node <- tibble::as_tibble(p_data$data) %>%
 
 #======================= Tip Metadata + Derived Columns =======================#
 
-tree_data1 <- p_data$data %>%   
+tree_data1 <- p_data$data %>%
   left_join(meta) %>%
-  rename(angle_tip=angle) %>% 
-  mutate(location = ifelse(grepl("^NR_", label), "Reference", location)) %>% 
-  mutate(sample_time = ifelse(grepl("^NR_", label), "Reference", sample_time)) %>% 
-  mutate(location=ifelse(is.na(location),'NA',location)) %>% 
+  rename(angle_tip=angle) %>%
+  mutate(location = ifelse(grepl("^NR_", label), "Reference", location)) %>%
+  mutate(sample_time = ifelse(grepl("^NR_", label), "Reference", sample_time)) %>%
+  mutate(location=ifelse(is.na(location),'NA',location)) %>%
   mutate(location_x = case_when(
     location == "Entrance" ~ 1,
     location == "Kitchen" ~ 2,
@@ -94,7 +97,7 @@ tree_data1 <- p_data$data %>%
     location == "Field Control" ~ 9,
     location == "Negative Control" ~ 10,
     TRUE ~ NA
-  )) %>% 
+  )) %>%
   mutate(sample_time_x = case_when(
     sample_time == "Day 0" ~ 1,
     sample_time == "Day 5" ~ 2,
@@ -102,9 +105,9 @@ tree_data1 <- p_data$data %>%
     sample_time == "Day 15" ~ 4,
     sample_time == "Day 20" ~ 5,
     TRUE ~ NA
-  )) %>% 
-  mutate(Phylum = str_extract(`Dominant Genus`, "p__[^;]+") %>% 
-           str_remove("^p__")) %>% 
+  )) %>%
+  mutate(Phylum = str_extract(`Dominant Genus`, "p__[^;]+") %>%
+           str_remove("^p__")) %>%
   ungroup()
 
 #==================== Reference Parsing + Phylum Ordering =====================#
@@ -123,13 +126,13 @@ df_reference <- tree_data1 %>%
       genus %in% c('thermodesulfobacterium') ~ "Pseudomonadati",
       TRUE ~ NA_character_
     )
-  ) %>% 
+  ) %>%
   mutate(
     accession = sub("^(([^_]+_[^_]+)).*", "\\1", label),
     genus     = sub("^[^_]+_[^_]+_([^_]+)_.*", "\\1", label),
     species   = sub("^[^_]+_[^_]+_[^_]+_([^_]+)_.*", "\\1", label),
     strain    = sub("^[^_]+_[^_]+_[^_]+_[^_]+_?", "", label)
-  ) %>% 
+  ) %>%
   mutate(
     species = if_else(
       accession == "NR_025146",
@@ -137,20 +140,20 @@ df_reference <- tree_data1 %>%
       species
     )
   )%>%
-  mutate(species = ifelse(grepl("^NR", species), "", species)) %>% 
+  mutate(species = ifelse(grepl("^NR", species), "", species)) %>%
   mutate(
     label_reference = paste0(
       "'", accession, "'~italic('", genus, " ", species, "')",
       ifelse(strain != "", paste0("~'", strain, "'"), "")
     )
-  ) %>% 
-  #................................. no strain ..................................# 
+  ) %>%
+  #................................. no strain ..................................#
   mutate(
     label_reference = paste0(
       "'", accession, "'~italic('", genus, " ", species, "')"
     )
   )%>%
-  #................................. G. species ..................................# 
+  #................................. G. species ..................................#
   mutate(
     genus_abbrev = paste0(substr(genus, 1, 1), "."),
     label_reference = paste0(
@@ -165,22 +168,22 @@ df_reference <- tree_data1 %>%
 phylum_order=unique(df_reference$reference_Phylum)
 
 df_reference %>%
-  ungroup() %>% 
+  ungroup() %>%
   filter(is.na(reference_Phylum)) %>%
   distinct(genus)
 
-#======================= Assemble tree_data + meta_tree =======================# 
+#======================= Assemble tree_data + meta_tree =======================#
 
-tree_data=tree_data1 %>% 
+tree_data=tree_data1 %>%
   left_join(df_reference %>% select(label,reference_Phylum,label_reference)) %>%
-  mutate(Phylum=ifelse(is.na(reference_Phylum),Phylum,reference_Phylum)) %>% 
+  mutate(Phylum=ifelse(is.na(reference_Phylum),Phylum,reference_Phylum)) %>%
   ungroup()
 
 location_order <- location_order[location_order %in% tree_data$location]
 
 label_order=c(phylum_order,unique(c(sample_time_order,location_order)))
 
-meta_tree=as_tibble(tree_data) %>% 
+meta_tree=as_tibble(tree_data) %>%
   select(label,`True Name`,sample_time,location,
          Phylum,angle_tip,location_x,sample_time_x,label_reference,Percentage) %>%
   mutate(true_name = coalesce(`True Name`, label_reference)) %>%
@@ -190,15 +193,15 @@ meta_tree=as_tibble(tree_data) %>%
       paste0("paste(", true_name, ", plain('*'))"),
       true_name
     )
-  ) %>% 
-  mutate(true_name2=ifelse(is.na(`True Name`),label_reference,true_name2)) %>% 
-  mutate(Phylum=factor(Phylum,levels=label_order)) %>% 
-  mutate(sample_time=factor(sample_time,levels=label_order)) %>% 
-  mutate(location=factor(location,levels=label_order)) %>% 
-  select(true_name,everything()) %>% 
+  ) %>%
+  mutate(true_name2=ifelse(is.na(`True Name`),label_reference,true_name2)) %>%
+  mutate(Phylum=factor(Phylum,levels=label_order)) %>%
+  mutate(sample_time=factor(sample_time,levels=label_order)) %>%
+  mutate(location=factor(location,levels=label_order)) %>%
+  select(true_name,everything()) %>%
   arrange(label)
 
-#================================== Palettes ==================================# 
+#================================== Palettes ==================================#
 
 #............................... phylum palette ...............................#
 
@@ -206,17 +209,17 @@ phylum_colors <- setNames(scales::hue_pal()(length(phylum_order)), phylum_order)
 
 palette_color=c(palette_color,phylum_colors)
 
-#............................... legend labels ................................# 
+#............................... legend labels ................................#
 
 phylum_label=phylum_order
 names(phylum_label)=phylum_order
 palette_label1=c(phylum_label,palette_label)
 palette_label_4abbrev1=c(phylum_label,palette_label_4abbrev)
 
-#============================ Plot Metadata Frames ============================# 
+#============================ Plot Metadata Frames ============================#
 
-base_meta=meta_tree %>% 
-  select(label,Phylum,true_name,true_name2) %>% 
+base_meta=meta_tree %>%
+  select(label,Phylum,true_name,true_name2) %>%
   mutate(true_name = paste0("bold(", true_name, ")"))
 
 location_abbrev=c("FC","NC","EN","KI","BM","CQ","EX","MB","PP","EV")
@@ -229,9 +232,9 @@ loc_order <- paste0(
 )
 loc_order
 
-point_meta=meta_tree %>% 
-  select(label,location,location_x,sample_time) %>% 
-  filter(location!='Reference') %>% 
+point_meta=meta_tree %>%
+  select(label,location,location_x,sample_time) %>%
+  filter(location!='Reference') %>%
   mutate(location=factor(location,levels=location_order))%>%
   mutate(
     loc = case_when(
@@ -309,16 +312,16 @@ palette_color_sample_time=c(
 
 ############################## END TREE BUILDING ###############################
 
-################################### PLOTTING ################################### 
+################################### PLOTTING ###################################
 
 #=========================== Base Tree + Main Plot ============================#
 hash_line('.','hidden layer for phylum legend')
 
 p_base <- ggtree(tree, layout = "circular") %<+% base_meta+
-  geom_tree() 
+  geom_tree()
 
 p=p_base+
-  #............................. phylogenetic tile ..............................# 
+  #............................. phylogenetic tile ..............................#
   geom_fruit(
     geom = geom_tile,
     mapping = aes(y = label, fill = Phylum),
@@ -328,7 +331,7 @@ p=p_base+
 #      ggtitle('testing')
 #    p
 
-  #.......................... hidden layers for legend? ...........................# 
+  #.......................... hidden layers for legend? ...........................#
 #  geom_fruit(
 #    geom = geom_point,
 #    data = point_meta,
@@ -349,7 +352,7 @@ p=p_base+
 #    ),
 #    offset = .052)+
 
-  #....................... hidden layer for phylum legend .......................# 
+  #....................... hidden layer for phylum legend .......................#
 #  geom_fruit(
 #    geom = geom_point,
 #    mapping = aes(y = label, x = Phylum,fill=Phylum,color=Phylum,
@@ -358,10 +361,10 @@ p=p_base+
 #    size = 3,
 #    stroke=1.5,
 #    alpha=0,  # for legend?
-#    offset = -.1)+  
+#    offset = -.1)+
 
-  
-  #.................................... grid ....................................# 
+
+  #.................................... grid ....................................#
   geom_fruit(
     geom = geom_point,
     data = point_meta,
@@ -388,7 +391,7 @@ p=p_base+
     offset = .06)+
 #    ggtitle('testing')
 #  p
-  #............................... sample_time # ................................# 
+  #............................... sample_time # ................................#
 #  geom_fruit(
 #    geom = geom_point,
 #    data = point_meta,
@@ -410,10 +413,10 @@ p=p_base+
 #pwidth = 0.25,
 #    #stroke=1.5,
 #    #alpha=0,
-#    offset = -.125)+  
+#    offset = -.125)+
 #    ggtitle('testing')
 #  p
-  #................................ leaf labels .................................# 
+  #................................ leaf labels .................................#
   geom_fruit(
     geom = geom_text2,
     mapping = aes(
@@ -539,7 +542,7 @@ boot_min <- 0.70
 df_boot_check <- p_tmp$data
 df_int <- df_boot_check %>% dplyr::filter(!isTip, !is.na(boot_num))
 
-#=========================== Bootstrap Legend Plot ============================# 
+#=========================== Bootstrap Legend Plot ============================#
 boot_legend=p_base%<+% df_boot_node
 
 boot_legend$data <- boot_legend$data %>%
@@ -565,9 +568,9 @@ boot_legend=boot_legend+
     name      = "Bootstrap"
   )
 
-boot_legend
+# Unused bootstrap preview; the manuscript uses p_skip_boot below.
 
-#================= Main Plot with bootstrap Colored Branches ==================# 
+#================= Main Plot with bootstrap Colored Branches ==================#
 p_new <- p_tmp +
   ggnewscale::new_scale_color() +
   ggtree::geom_tree(
@@ -581,9 +584,9 @@ p_new <- p_tmp +
     name      = "Bootstrap"
   )
 
-p_new
+# Unused bootstrap preview; do not render it during batch execution.
 
-#------------------------- location legend annotation -------------------------# 
+#------------------------- location legend annotation -------------------------#
 
 hash_line('-','location legend annotation')
 
@@ -593,7 +596,7 @@ title_size  <- 3.5
 text_size   <- 2.8
 
 location_key <- ggplot() +
-  
+
   annotate(
     "text",
     x = left_margin,
@@ -604,7 +607,7 @@ location_key <- ggplot() +
 #    fontface = "bold",
     size = title_size
   ) +
-  
+
   annotate(
     "text",
     x = left_margin,
@@ -627,7 +630,7 @@ location_key <- ggplot() +
       sep = "\n"
     )
   ) +
-  
+
   theme_void() +
   xlim(0, 1) +
   ylim(0, 1)
@@ -642,31 +645,9 @@ leg_all <- cowplot::get_legend(
           plot.margin = margin(t = 200, r = 0, b = 0, l = 0)
     ))
 
-leg_bootstrap <- cowplot::get_legend(
-  boot_legend +
-    theme(
-      legend.position = "right",
-      legend.margin = margin(t = 0, r = 45, b = 0, l = 0),
-      plot.margin = margin(t = 0, r = 0, b = 0, l = 0)
-    ) 
-)
-
 leg_all_pw       <- wrap_elements(leg_all)
-leg_bootstrap_pw <- wrap_elements(leg_bootstrap)
-
-right_c <- plot_spacer() /
-  leg_all_pw /
-  leg_bootstrap_pw /
-  plot_spacer() +
-  plot_layout(heights = c(2.7, 3, 1, 2.7))
-
-right_c <- plot_spacer() /
-  leg_all_pw /
-  wrap_elements(location_key) /
-  leg_bootstrap_pw /
-  plot_spacer() +
-  plot_layout(heights = c(5,3,2,1.5,5))
-
+# The final manuscript layout below omits the bootstrap legend. Do not build
+# that unused legend or the superseded layouts (incompatible with ggplot2 4).
 right_c <- plot_spacer() /
   leg_all_pw /
   wrap_elements(location_key) /
@@ -684,8 +665,8 @@ right_col <- right_col +
   )
 
 
-#p_nolegend <- p_new + 
-p_nolegend <- p_skip_boot + 
+#p_nolegend <- p_new +
+p_nolegend <- p_skip_boot +
   theme(
     plot.margin = margin(t=-100,r=0,b=-100,l=0),
     legend.position = "none")
@@ -701,28 +682,32 @@ p_final
 
 ################################# END PLOTTING #################################
 
-################################### OUTPUTS #################################### 
+################################### OUTPUTS ####################################
 plot_height <- 18
 plot_width <- 18
 
 plot_title <- "tree"
 ggsave(
   paste0(output_plot, script_title, "_", plot_title, "_ILMAH_", current_date, ".png"),
+  plot = p_final,
   width = plot_width, height = plot_height, dpi = dpi
 )
 
 ggsave(
   paste0(output_plot,script_title, "_", plot_title, "_ILMAH_", current_date, ".pdf"),
+  plot = p_final,
   width = plot_width, height = plot_height, device = cairo_pdf
 )
 ggsave(
   paste0(output_plot, script_title, "_", plot_title, "_ILMAH_", current_date, ".jpg"),
+  plot = p_final,
   width = plot_width,
   height = plot_height,
   dpi = 600
 )
 ggsave(
   paste0(output_plot, script_title, "_", plot_title, "_ILMAH_", current_date, ".tiff"),
+  plot = p_final,
   width = plot_width,
   height = plot_height,
   dpi = 600,

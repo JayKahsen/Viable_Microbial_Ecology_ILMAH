@@ -1,6 +1,9 @@
 ########################################### SETUP ############################################
 
 get_script_dir <- function() {
+  for (frame in rev(sys.frames())) {
+    if (!is.null(frame$ofile)) return(dirname(normalizePath(frame$ofile)))
+  }
   cmd_args <- commandArgs(trailingOnly = FALSE)
   file_arg <- grep("^--file=", cmd_args, value = TRUE)
   if (length(file_arg) > 0) {
@@ -167,7 +170,7 @@ palette_label_abbrev <- c(
   "Medical Bay" = "MB",
   "Plant Production Module" = "PP",
   "EVA Module" = "EV",
-  
+
   'Day 0'='Day 0 (0)',
   'Day 5'='Day 5 (1)',
   'Day 10'='Day 10 (2)',

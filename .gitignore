@@ -1,2 +1,11 @@
 
 local_history/
+
+validation/
+**/output_data/
+**/output_plot/*
+!**/output_plot/*.png
+!**/output_plot/*.pdf
+!**/output_plot/*.xlsx
+Rplots.pdf
+**/Rplots.pdf
